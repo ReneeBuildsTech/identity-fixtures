@@ -1,0 +1,74 @@
+# identity-fixtures
+
+A shared, reusable synthetic identity/activity dataset for the IAM/CIEM
+portfolio projects. Built first for `ciem-engine`, intended to be reused by
+`multicloud-identity-governance` and other repos that need a realistic
+identity dataset with deliberately planted drift and shadow-permission
+cases, rather than each project hand-rolling its own toy fixtures.
+
+**Everything in this dataset is fictional.** "FinTech Fictional Corp" does
+not exist; all 500 names are deliberately absurd (pun surnames, over-the-top
+titles) specifically so nobody mistakes this for real PII.
+
+## Install
+
+```bash
+pip install "identity-fixtures @ git+https://github.com/ReneeBuildsTech/identity-fixtures.git"
+```
+
+## Use
+
+```python
+from identity_fixtures import load_roster, load_identity_map, load_activity, load_ground_truth
+
+roster = load_roster()          # 500 employees
+identity_map = load_identity_map()  # reconciliation table, deliberately incomplete/stale in places
+activity = load_activity()      # ~75k CloudTrail-style events, 180-day window
+ground_truth = load_ground_truth()  # answer key -- see warning below
+```
+
+**`load_ground_truth()` is an answer key, not an input feature.** It exists
+to score a detection engine's output or as supervised-training labels. If
+your pipeline reads it to decide what to flag, it's reading the answer key,
+not detecting anything -- keep it on the evaluation side of the wall.
+
+See [`docs/SCHEMA.md`](docs/SCHEMA.md) for the full column-by-column
+schema and what each planted case type is testing.
+
+## What's deliberately planted
+
+- **Drift**: stale identity-map entries, orphaned identities with no Okta
+  link, naming-format drift across HR/Okta/AWS/the map, and live users
+  that were simply never added to the map at all.
+- **Shadow permissions**: identities with a narrow, job-appropriate IAM
+  policy directly attached, who are *also* in a group carrying
+  `AdministratorAccess` -- the group grant is real but never exercised in
+  their activity, so it's only detectable by computing effective
+  permissions (policy UNION group), not by reading either the policy or
+  the activity log alone.
+
+This mirrors a real pattern found and fixed in `multicloud-identity-governance`
+(`DENYLIST_ENTRY_27`'s membership in `platform-admins`, carrying
+`AdministratorAccess`, shadowing a separately-scoped `GRCPlatformPolicy`) --
+the fixture is modeled directly on that finding rather than an invented
+scenario.
+
+## Regenerating the data
+
+```bash
+python -m venv venv && source venv/bin/activate
+pip install -e ".[dev]"
+python scripts/regenerate_data.py --seed 20260906
+pytest tests/ -q
+```
+
+Generation is seeded for reproducibility. If you change generator logic,
+diff the output (row counts, `case_type` breakdown) before committing --
+see `BUILD_LOG.md` for a generator bug this exact check caught in v1.
+
+## Status
+
+v0.1 skeleton: real (generated, not placeholder) data, package structure
+works end-to-end (`pip install -e .` -> `load_roster()` etc. -> tests
+pass), schema is proposed and expected to change. See the report this was
+delivered with for open decisions.

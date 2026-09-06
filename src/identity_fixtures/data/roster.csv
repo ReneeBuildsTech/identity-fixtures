@@ -1,0 +1,501 @@
+employee_id,full_name,department,role_title,manager_employee_id,employment_status,hire_date,term_date,okta_username,okta_status,aws_iam_user,aws_iam_groups,aws_iam_policies,mfa_enrolled
+EMP0001,Inigo Dividendson,Engineering,Software Engineer,EMP0117,active,2023-04-09,,idividendson,active,inigo.dividendson,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,False
+EMP0002,Ziggy Actuary-Jones,Engineering,Software Engineer,EMP0122,active,2024-11-26,,zactuaryjones,active,ziggy.actuaryjones,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0003,Ophelia Obolstone,Engineering,Software Engineer,EMP0124,active,2020-05-22,,oobolstone,active,ophelia.obolstone,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0004,Zinnia Underwriter,Engineering,Software Engineer,EMP0121,active,2019-06-28,,,,zinnia.underwriter,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0005,Hyacinth Liquidity,Engineering,Software Engineer,EMP0120,active,2022-10-09,,hliquidity,active,hyacinth.liquidity,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0006,Gideon Sterling,Engineering,Software Engineer,EMP0123,active,2023-02-11,,gsterling,active,gideon.sterling,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0007,Pierpont Interestrate,Engineering,Software Engineer,EMP0116,active,2024-02-04,,pinterestrate,active,pierpont.interestrate,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0008,Millicent Dimeworth,Engineering,Software Engineer,EMP0125,active,2020-03-20,,mdimeworth,active,millicent.dimeworth,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0009,Ophelia Cashflow,Engineering,Software Engineer,EMP0118,active,2026-07-22,,ocashflow,active,ophelia.cashflow,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,False
+EMP0010,Elmore Guilderman,Engineering,Software Engineer,EMP0119,active,2022-06-13,,eguilderman,active,elmore.guilderman,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0011,Waverly Custodian,Engineering,Software Engineer,EMP0116,active,2021-08-15,,wcustodian,active,waverly.custodian,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0012,Lavinia Krugerrand,Engineering,Software Engineer,EMP0124,active,2024-01-25,,v.krugerrand,active,krugerrand_vinny,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0013,Xerxes Nickelby,Engineering,Software Engineer,EMP0122,active,2022-11-27,,xnickelby,active,xerxes.nickelby,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0014,Clementine Copperfield-Rex,Engineering,Software Engineer,EMP0118,active,2019-06-01,,ccopperfieldrex,active,clementine.copperfieldrex,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0015,Odalys Creditman,Engineering,Software Engineer,EMP0125,active,2026-02-11,,ocreditman,active,odalys.creditman,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0016,Henrietta Actuary-Jones,Engineering,Software Engineer,EMP0125,active,2020-01-22,,hactuaryjones,active,henrietta.actuaryjones,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0017,Ursula Solvency,Engineering,Software Engineer,EMP0118,active,2022-06-12,,usolvency,active,ursula.solvency,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0018,Henrietta Underwriter,Engineering,Software Engineer,EMP0125,active,2022-10-22,,hunderwriter,active,henrietta.underwriter,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0019,Ursula Interestrate,Engineering,Software Engineer,EMP0127,active,2022-01-04,,uinterestrate,active,ursula.interestrate,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,False
+EMP0020,Cornelius Krugerrand,Engineering,Software Engineer,EMP0119,active,2023-07-23,,ckrugerrand,active,cornelius.krugerrand,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0021,Quincy Underwriter,Engineering,Software Engineer,EMP0117,active,2020-01-30,,q.underwriter,active,underwriter_quincy,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0022,Yolanda Vaultworth,Engineering,Software Engineer,EMP0119,active,2025-01-28,,y.vaultworth,active,vaultworth_yoli,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0023,Petunia Riskoff,Engineering,Software Engineer,EMP0127,active,2020-09-18,,priskoff,active,petunia.riskoff,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0024,Sylvester Interestrate,Engineering,Software Engineer,EMP0122,terminated,2018-09-08,2019-07-18,sinterestrate,deprovisioned,,,,True
+EMP0025,Quincy Regulatory,Engineering,Software Engineer,EMP0120,active,2019-02-24,,qregulatory,active,quincy.regulatory,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0026,Thaddeus Fiduciary,Engineering,Software Engineer,EMP0117,active,2025-09-25,,tfiduciary,active,thaddeus.fiduciary,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0027,Clyde Quarterman,Engineering,Software Engineer,EMP0118,active,2020-12-26,,cquarterman,active,clyde.quarterman,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0028,Henrietta Portfolio,Engineering,Software Engineer,EMP0123,active,2018-10-20,,hportfolio,active,henrietta.portfolio,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0029,Ziggy Hedgeworth,Engineering,Software Engineer,EMP0118,active,2021-05-27,,zhedgeworth,active,ziggy.hedgeworth,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0030,Norbert Pennywhistle,Engineering,Software Engineer,EMP0121,active,2023-03-29,,,,norbert.pennywhistle,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0031,Dagny Dividendson,Engineering,Software Engineer,EMP0121,active,2018-10-06,,ddividendson,active,dagny.dividendson,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0032,Dagny Buckleman,Engineering,Software Engineer,EMP0121,active,2022-04-03,,dbuckleman,active,dagny.buckleman,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0033,Bettina Buckleman,Engineering,Software Engineer,EMP0125,active,2021-12-20,,bbuckleman,active,bettina.buckleman,platform-admins,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0034,Xiomara Obolstone,Engineering,Software Engineer,EMP0116,active,2019-09-26,,xobolstone,active,xiomara.obolstone,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0035,Beatrix Treasurer,Engineering,Software Engineer,EMP0122,active,2023-04-10,,,,beatrix.treasurer,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0036,Florentine Krugerrand,Engineering,Software Engineer,EMP0127,active,2021-10-01,,fkrugerrand,active,florentine.krugerrand,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0037,Cassius Riskoff,Engineering,Software Engineer,EMP0127,active,2018-09-28,,criskoff,active,cassius.riskoff,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0038,Kimberella Sovereign-Pitt,Engineering,Software Engineer,EMP0118,active,2023-09-05,,ksovereignpitt,active,kimberella.sovereignpitt,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0039,Sylvester Debitson,Engineering,Software Engineer,EMP0124,active,2020-02-20,,sdebitson,active,sylvester.debitson,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0040,Maribel Krugerrand,Engineering,Software Engineer,EMP0119,on_leave,2022-09-05,,mkrugerrand,suspended,,,,True
+EMP0041,Florentine Escrowfield,Engineering,Software Engineer,EMP0127,active,2018-06-18,,fescrowfield,active,florentine.escrowfield,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0042,Salvatore Cashflow,Engineering,Software Engineer,EMP0119,active,2025-11-25,,scashflow,active,salvatore.cashflow,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0043,Xiomara Ducatworth,Engineering,Software Engineer,EMP0123,active,2023-08-09,,xducatworth,active,xiomara.ducatworth,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0044,Maribel Buckleman,Engineering,Software Engineer,EMP0124,active,2024-05-27,,mbuckleman,active,maribel.buckleman,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0045,Gwendolyn Reconcile,Engineering,Software Engineer,EMP0120,active,2021-05-19,,greconcile,active,gwendolyn.reconcile,platform-admins,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0046,Aloysius Ledger-Wallace,Engineering,Software Engineer,EMP0122,active,2023-04-30,,aledgerwallace,active,aloysius.ledgerwallace,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0047,Henrietta Nickelby,Engineering,Software Engineer,EMP0119,active,2018-10-20,,hnickelby,active,henrietta.nickelby,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0048,Waverly Buckleman,Engineering,Software Engineer,EMP0124,active,2021-07-24,,wbuckleman,active,waverly.buckleman,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0049,Cassius Reserve-Banks,Engineering,Software Engineer,EMP0116,active,2025-06-04,,creservebanks,active,cassius.reservebanks,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0050,Kimberella Debitson,Engineering,Software Engineer,EMP0123,active,2020-07-28,,kdebitson,active,kimberella.debitson,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0051,Desmond Krugerrand,Engineering,Software Engineer,EMP0123,terminated,2025-09-25,2026-05-30,dkrugerrand,deprovisioned,,,,True
+EMP0052,Montgomery Portfolio,Engineering,Software Engineer,EMP0118,active,2021-07-17,,mportfolio,active,montgomery.portfolio,platform-admins,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0053,Ignatius Bondsmith,Engineering,Software Engineer,EMP0119,active,2021-03-23,,ibondsmith,active,ignatius.bondsmith,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0054,Vernon Escrowfield,Engineering,Software Engineer,EMP0127,active,2025-11-19,,,,vernon.escrowfield,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0055,Henrietta Guilderman,Engineering,Software Engineer,EMP0125,terminated,2026-06-16,2026-08-25,hguilderman,deprovisioned,,,,True
+EMP0056,Millicent Creditman,Engineering,Software Engineer,EMP0117,active,2018-10-13,,,,millicent.creditman,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0057,Desmond Auditwright,Engineering,Software Engineer,EMP0127,active,2021-06-26,,dauditwright,active,desmond.auditwright,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0058,Gwendolyn Escrowfield,Engineering,Software Engineer,EMP0119,active,2023-02-16,,gescrowfield,active,gwendolyn.escrowfield,platform-admins,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0059,Seraphina Liquidity,Engineering,Software Engineer,EMP0116,active,2020-10-18,,sliquidity,active,seraphina.liquidity,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0060,Salvatore Interestrate,Engineering,Software Engineer,EMP0126,active,2022-12-30,,sinterestrate,active,salvatore.interestrate,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0061,Gideon Interestrate,Engineering,Software Engineer,EMP0120,active,2026-06-17,,ginterestrate,active,gideon.interestrate,platform-admins,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0062,Nell Guilderman,Engineering,Software Engineer,EMP0116,active,2025-10-09,,nguilderman,active,nell.guilderman,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0063,Waverly Hedgeworth,Engineering,Software Engineer,EMP0125,active,2023-06-07,,whedgeworth,active,waverly.hedgeworth,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0064,Mortimer Chargeback,Engineering,Software Engineer,EMP0117,active,2022-08-02,,mchargeback,active,mortimer.chargeback,platform-admins,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0065,Ursula Actuary-Jones,Engineering,Software Engineer,EMP0118,active,2018-08-03,,uactuaryjones,active,ursula.actuaryjones,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0066,Isadora Obolstone,Engineering,Software Engineer,EMP0118,terminated,2018-03-18,2020-07-10,iobolstone,deprovisioned,,,,True
+EMP0067,Gwendolyn Regulatory,Engineering,Software Engineer,EMP0118,active,2019-08-20,,g.regulatory,active,regulatory_gwen,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0068,Bettina Escrowfield,Engineering,Software Engineer,EMP0127,on_leave,2025-12-11,,bescrowfield,suspended,,,,True
+EMP0069,Zinnia Reconcile,Engineering,Software Engineer,EMP0119,terminated,2020-12-13,2022-01-27,zreconcile,deprovisioned,,,,True
+EMP0070,Oswin Auditwright,Engineering,Software Engineer,EMP0120,terminated,2018-05-28,2023-11-08,oauditwright,deprovisioned,,,,True
+EMP0071,Bettina Silverstack,Engineering,Senior Software Engineer,EMP0121,active,2019-08-04,,bsilverstack,active,bettina.silverstack,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0072,Inigo Sterling,Engineering,Senior Software Engineer,EMP0117,active,2024-07-11,,isterling,active,inigo.sterling,platform-admins,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0073,Chauncey Sovereign-Pitt,Engineering,Senior Software Engineer,EMP0117,active,2020-01-18,,csovereignpitt,active,chauncey.sovereignpitt,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0074,Mortimer Obolstone,Engineering,Senior Software Engineer,EMP0125,active,2021-04-23,,mobolstone,active,mortimer.obolstone,platform-admins,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0075,Mortimer Florinsky,Engineering,Senior Software Engineer,EMP0125,active,2025-02-03,,mflorinsky,active,mortimer.florinsky,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0076,Prudence Basispoint,Engineering,Senior Software Engineer,EMP0125,active,2024-02-28,,p.basispoint,active,basispoint_pru,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0077,Wilhelmina Nickelby,Engineering,Senior Software Engineer,EMP0125,active,2024-02-28,,wnickelby,active,wilhelmina.nickelby,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0078,Ursula Regulatory,Engineering,Senior Software Engineer,EMP0118,active,2022-01-29,,uregulatory,active,ursula.regulatory,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0079,Beatrix Duediligence,Engineering,Senior Software Engineer,EMP0119,active,2019-10-09,,,,beatrix.duediligence,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0080,Ursula Vaultworth,Engineering,Senior Software Engineer,EMP0123,active,2018-05-19,,u.vaultworth,active,vaultworth_ursula,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0081,Rufina Regulatory,Engineering,Senior Software Engineer,EMP0123,active,2024-12-11,,,,rufina.regulatory,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0082,Fenwick Overdraft,Engineering,Senior Software Engineer,EMP0126,active,2024-09-03,,foverdraft,active,fenwick.overdraft,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0083,Harriet Chargeback,Engineering,Senior Software Engineer,EMP0121,active,2024-01-05,,hchargeback,active,harriet.chargeback,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0084,Reginald Yieldman,Engineering,Senior Software Engineer,EMP0125,active,2023-10-27,,ryieldman,active,reginald.yieldman,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0085,Lavinia Solvency,Engineering,Senior Software Engineer,EMP0122,active,2026-09-04,,lsolvency,active,lavinia.solvency,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0086,Norbert Escrowfield,Engineering,Senior Software Engineer,EMP0121,active,2019-01-17,,nescrowfield,active,norbert.escrowfield,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,False
+EMP0087,Ursula Notional,Engineering,Senior Software Engineer,EMP0125,active,2024-06-23,,unotional,active,ursula.notional,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0088,Fenella Silverstack,Engineering,Senior Software Engineer,EMP0122,terminated,2025-02-03,2026-03-02,fsilverstack,deprovisioned,,,,True
+EMP0089,Montgomery Custodian,Engineering,Senior Software Engineer,EMP0127,active,2026-06-28,,mcustodian,active,montgomery.custodian,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0090,Winifred Obolstone,Engineering,Senior Software Engineer,EMP0127,active,2023-11-01,,wobolstone,active,winifred.obolstone,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0091,Archibald Bondsmith,Engineering,Senior Software Engineer,EMP0122,active,2019-09-05,,abondsmith,active,archibald.bondsmith,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,False
+EMP0092,Clementine Nickelby,Engineering,Senior Software Engineer,EMP0117,active,2023-10-31,,cnickelby,active,clementine.nickelby,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0093,Bernadette Riskoff,Engineering,Senior Software Engineer,EMP0124,active,2018-04-04,,b.riskoff,active,riskoff_bernie,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,False
+EMP0094,Thaddeus Equityhart,Engineering,Senior Software Engineer,EMP0124,active,2019-01-03,,tequityhart,active,thaddeus.equityhart,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0095,Ferdinand Hedgeworth,Engineering,Senior Software Engineer,EMP0126,active,2025-09-06,,f.hedgeworth,active,hedgeworth_ferdie,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0096,Dorothea Debitson,Engineering,Senior Software Engineer,EMP0117,active,2019-04-11,,ddebitson,active,dorothea.debitson,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0097,Isadora Dimeworth,Engineering,Senior Software Engineer,EMP0124,active,2023-01-15,,idimeworth,active,isadora.dimeworth,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0098,Alfonzo Leverage,Engineering,Senior Software Engineer,EMP0126,active,2018-12-06,,aleverage,active,alfonzo.leverage,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0099,Prudence Guilderman,Engineering,Senior Software Engineer,EMP0126,active,2022-12-22,,pguilderman,active,prudence.guilderman,platform-admins,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0100,Desmond Notional,Engineering,Senior Software Engineer,EMP0120,active,2023-07-03,,dnotional,active,desmond.notional,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0101,Josephine Amortize,Engineering,Senior Software Engineer,EMP0116,active,2025-02-03,,jamortize,active,josephine.amortize,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0102,Tallulah Krugerrand,Engineering,Senior Software Engineer,EMP0119,active,2025-03-16,,tkrugerrand,active,tallulah.krugerrand,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0103,Gideon Compliancewell,Engineering,Senior Software Engineer,EMP0123,active,2023-05-31,,gcompliancewell,active,gideon.compliancewell,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0104,Fenwick Dimeworth,Engineering,Senior Software Engineer,EMP0116,active,2024-08-01,,fdimeworth,active,fenwick.dimeworth,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0105,Oswin Portfolio,Engineering,Senior Software Engineer,EMP0121,active,2019-12-16,,oportfolio,active,oswin.portfolio,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0106,Isadora Custodian,Engineering,Staff Software Engineer,EMP0127,terminated,2022-11-11,2023-03-17,icustodian,deprovisioned,,,,True
+EMP0107,Desmond Ironclaw,Engineering,Staff Software Engineer,EMP0122,active,2019-06-29,,dironclaw,active,desmond.ironclaw,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs;EngineeringLambdaDeploy,True
+EMP0108,Desmond Marginwell,Engineering,Staff Software Engineer,EMP0126,active,2022-03-04,,dmarginwell,active,desmond.marginwell,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs;EngineeringLambdaDeploy,True
+EMP0109,Clementine Auditwright,Engineering,Staff Software Engineer,EMP0123,active,2023-03-21,,,,clementine.auditwright,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs;EngineeringLambdaDeploy,True
+EMP0110,Bettina Talenthorpe,Engineering,Staff Software Engineer,EMP0117,active,2021-05-24,,,,bettina.talenthorpe,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs;EngineeringLambdaDeploy,True
+EMP0111,Reginald Florinsky,Engineering,Staff Software Engineer,EMP0122,active,2019-02-13,,rflorinsky,active,reginald.florinsky,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs;EngineeringLambdaDeploy,True
+EMP0112,Sylvester Fiduciary,Engineering,Staff Software Engineer,EMP0119,active,2022-03-08,,sfiduciary,active,sylvester.fiduciary,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs;EngineeringLambdaDeploy,True
+EMP0113,Bettina Silverstack,Engineering,Staff Software Engineer,EMP0116,active,2026-07-30,,bsilverstack,active,bettina.silverstack,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs;EngineeringLambdaDeploy,True
+EMP0114,Maribel Hedgeworth,Engineering,Staff Software Engineer,EMP0116,active,2025-11-20,,mhedgeworth,active,maribel.hedgeworth,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs;EngineeringLambdaDeploy,True
+EMP0115,Pomeline Riskoff,Engineering,Staff Software Engineer,EMP0120,active,2022-03-03,,priskoff,active,pomeline.riskoff,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs;EngineeringLambdaDeploy,True
+EMP0116,Clyde Nickelby,Engineering,Engineering Manager,EMP0118,active,2023-07-29,,cnickelby,active,clyde.nickelby,platform-admins,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0117,Lavinia Sterling,Engineering,Engineering Manager,EMP0121,active,2023-02-17,,lsterling,active,lavinia.sterling,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0118,Zinnia Collateral,Engineering,Engineering Manager,EMP0126,active,2020-09-10,,zcollateral,active,zinnia.collateral,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0119,Ulysses Paypernickel,Engineering,Engineering Manager,EMP0127,active,2018-05-21,,upaypernickel,active,ulysses.paypernickel,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0120,Inigo Reconcile,Engineering,Engineering Manager,EMP0125,active,2019-11-18,,ireconcile,active,inigo.reconcile,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0121,Petunia Escrowfield,Engineering,Engineering Manager,EMP0122,on_leave,2025-06-15,,pescrowfield,suspended,,,,True
+EMP0122,Barnaby Interestrate,Engineering,Engineering Manager,EMP0125,active,2021-07-04,,binterestrate,active,barnaby.interestrate,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0123,Rufina Brassbottom,Engineering,Engineering Manager,EMP0121,active,2018-08-04,,rbrassbottom,active,rufina.brassbottom,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0124,Marigold Compliancewell,Engineering,Engineering Manager,EMP0127,on_leave,2019-10-18,,mcompliancewell,suspended,,,,True
+EMP0125,Hyacinth Custodian,Engineering,Engineering Manager,EMP0120,active,2022-01-02,,hcustodian,active,hyacinth.custodian,platform-admins,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0126,Ursula Florinsky,Engineering,Engineering Manager,EMP0117,active,2024-08-27,,uflorinsky,active,ursula.florinsky,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0127,Ignatius Ledger-Wallace,Engineering,Engineering Manager,EMP0119,active,2023-08-09,,iledgerwallace,active,ignatius.ledgerwallace,,EngineeringS3ReadWrite;EngineeringCloudWatchLogs,True
+EMP0128,Chauncey Sterling,Engineering,Site Reliability Engineer,EMP0120,active,2025-11-02,,csterling,active,chauncey.sterling,,SREEC2Describe;SRECloudWatchFull;EngineeringLambdaDeploy,True
+EMP0129,Lucius Underwriter,Engineering,Site Reliability Engineer,EMP0120,active,2023-05-31,,lunderwriter,active,lucius.underwriter,,SREEC2Describe;SRECloudWatchFull;EngineeringLambdaDeploy,True
+EMP0130,Harriet Reconcile,Engineering,Site Reliability Engineer,EMP0116,active,2026-06-20,,hreconcile,active,harriet.reconcile,,SREEC2Describe;SRECloudWatchFull;EngineeringLambdaDeploy,True
+EMP0131,Waverly Leverage,Engineering,Site Reliability Engineer,EMP0120,active,2018-06-21,,wleverage,active,waverly.leverage,,SREEC2Describe;SRECloudWatchFull;EngineeringLambdaDeploy,True
+EMP0132,Ursula Compliancewell,Engineering,Site Reliability Engineer,EMP0122,active,2019-07-21,,ucompliancewell,active,ursula.compliancewell,,SREEC2Describe;SRECloudWatchFull;EngineeringLambdaDeploy,True
+EMP0133,Bijou Amortization-Brown,Engineering,Site Reliability Engineer,EMP0121,active,2021-10-30,,bamortizationbrown,active,bijou.amortizationbrown,,SREEC2Describe;SRECloudWatchFull;EngineeringLambdaDeploy,True
+EMP0134,Clementine Copperfield-Rex,Engineering,Site Reliability Engineer,EMP0119,active,2023-04-23,,c.copperfieldrex,active,copperfieldrex_clem,,SREEC2Describe;SRECloudWatchFull;EngineeringLambdaDeploy,True
+EMP0135,Inigo Moneypenny,Engineering,Site Reliability Engineer,EMP0124,active,2023-05-03,,imoneypenny,active,inigo.moneypenny,,SREEC2Describe;SRECloudWatchFull;EngineeringLambdaDeploy,True
+EMP0136,Sylvester Basispoint,Engineering,Site Reliability Engineer,EMP0121,active,2021-08-12,,sbasispoint,active,sylvester.basispoint,,SREEC2Describe;SRECloudWatchFull;EngineeringLambdaDeploy,True
+EMP0137,Aloysius Brassbottom,Engineering,Site Reliability Engineer,EMP0120,active,2025-07-24,,a.brassbottom,active,brassbottom_al,,SREEC2Describe;SRECloudWatchFull;EngineeringLambdaDeploy,True
+EMP0138,Ophelia Yieldman,Engineering,Site Reliability Engineer,EMP0123,active,2020-12-30,,o.yieldman,active,yieldman_ophelia,,SREEC2Describe;SRECloudWatchFull;EngineeringLambdaDeploy,True
+EMP0139,Mortimer Marginwell,Engineering,Site Reliability Engineer,EMP0127,active,2021-09-29,,m.marginwell,active,marginwell_mort,,SREEC2Describe;SRECloudWatchFull;EngineeringLambdaDeploy,True
+EMP0140,Wilhelmina Sterling,Engineering,DevOps Engineer,EMP0125,active,2025-07-27,,w.sterling,active,sterling_willa,,SREEC2Describe;SRECloudWatchFull;EngineeringLambdaDeploy,True
+EMP0141,Zinnia Cashflow,Engineering,DevOps Engineer,EMP0125,active,2024-09-29,,zcashflow,active,zinnia.cashflow,,SREEC2Describe;SRECloudWatchFull;EngineeringLambdaDeploy,True
+EMP0142,Desmond Amortization-Brown,Engineering,DevOps Engineer,EMP0123,active,2024-08-21,,damortizationbrown,active,desmond.amortizationbrown,platform-admins,SREEC2Describe;SRECloudWatchFull;EngineeringLambdaDeploy,True
+EMP0143,Montgomery Marginwell,Engineering,DevOps Engineer,EMP0116,active,2025-12-07,,mmarginwell,active,montgomery.marginwell,,SREEC2Describe;SRECloudWatchFull;EngineeringLambdaDeploy,True
+EMP0144,Salvatore Notional,Engineering,DevOps Engineer,EMP0121,active,2019-04-03,,,,salvatore.notional,,SREEC2Describe;SRECloudWatchFull;EngineeringLambdaDeploy,True
+EMP0145,Aloysius Auditwright,Engineering,DevOps Engineer,EMP0117,active,2021-03-04,,aauditwright,active,aloysius.auditwright,,SREEC2Describe;SRECloudWatchFull;EngineeringLambdaDeploy,True
+EMP0146,Lucius Dividendson,Engineering,QA Engineer,EMP0127,active,2023-05-20,,ldividendson,active,lucius.dividendson,platform-admins,EngineeringS3ReadWrite,True
+EMP0147,Barnaby Dividendson,Engineering,QA Engineer,EMP0117,active,2019-04-03,,b.dividendson,active,dividendson_barn,,EngineeringS3ReadWrite,True
+EMP0148,Rosalind Collateral,Engineering,QA Engineer,EMP0124,active,2023-12-12,,rcollateral,active,rosalind.collateral,,EngineeringS3ReadWrite,True
+EMP0149,Barnaby Marginwell,Engineering,QA Engineer,EMP0124,active,2018-07-03,,,,barnaby.marginwell,,EngineeringS3ReadWrite,True
+EMP0150,Ignatius Solvency,Engineering,QA Engineer,EMP0116,terminated,2023-09-06,2026-05-31,isolvency,deprovisioned,,,,True
+EMP0151,Fenella Ducatworth,Customer Support,Support Agent,EMP0239,active,2023-08-21,,fducatworth,active,,,,True
+EMP0152,Hyacinth Creditman,Customer Support,Support Agent,EMP0242,active,2026-07-31,,hcreditman,active,,,,True
+EMP0153,Hortensia Bondsmith,Customer Support,Support Agent,EMP0242,active,2018-11-17,,hbondsmith,active,,,,True
+EMP0154,Winifred Compliancewell,Customer Support,Support Agent,EMP0248,active,2021-12-16,,wcompliancewell,active,,,,True
+EMP0155,Rosalind Compliancewell,Customer Support,Support Agent,EMP0249,active,2018-03-11,,rcompliancewell,active,,,,True
+EMP0156,Pomeline Brassbottom,Customer Support,Support Agent,EMP0241,active,2026-07-22,,pbrassbottom,active,,,,True
+EMP0157,Dorothea Brassbottom,Customer Support,Support Agent,EMP0240,active,2026-06-03,,dbrassbottom,active,,,,True
+EMP0158,Xerxes Brassbottom,Customer Support,Support Agent,EMP0242,active,2020-08-03,,xbrassbottom,active,,,,True
+EMP0159,Ebenezer Buckleman,Customer Support,Support Agent,EMP0246,terminated,2020-02-21,2023-05-15,ebuckleman,deprovisioned,,,,True
+EMP0160,Ferdinand Krugerrand,Customer Support,Support Agent,EMP0241,active,2024-11-03,,fkrugerrand,active,,,,True
+EMP0161,Odalys Pennywhistle,Customer Support,Support Agent,EMP0246,active,2023-05-08,,opennywhistle,active,,,,True
+EMP0162,Vivienne Chargeback,Customer Support,Support Agent,EMP0242,active,2025-06-01,,vchargeback,active,,,,True
+EMP0163,Hyacinth Silverstack,Customer Support,Support Agent,EMP0245,active,2023-02-01,,hsilverstack,active,,,,False
+EMP0164,Montgomery Bondsmith,Customer Support,Support Agent,EMP0241,active,2026-05-23,,mbondsmith,active,,,,True
+EMP0165,Bartholomew Creditman,Customer Support,Support Agent,EMP0246,terminated,2026-01-05,2026-07-28,bcreditman,deprovisioned,,,,True
+EMP0166,Clyde Hedgeworth,Customer Support,Support Agent,EMP0241,active,2026-03-16,,chedgeworth,active,,,,True
+EMP0167,Pomeline Compoundington,Customer Support,Support Agent,EMP0240,active,2026-03-06,,pcompoundington,active,,,,True
+EMP0168,Petunia Solvency,Customer Support,Support Agent,EMP0243,active,2025-11-05,,psolvency,active,,,,True
+EMP0169,Prudence Yieldman,Customer Support,Support Agent,EMP0241,on_leave,2021-03-18,,pyieldman,suspended,,,,True
+EMP0170,Maribel Treasurer,Customer Support,Support Agent,EMP0241,active,2025-04-03,,mtreasurer,active,,,,True
+EMP0171,Chauncey Nickelby,Customer Support,Support Agent,EMP0244,active,2024-11-12,,cnickelby,active,,,,True
+EMP0172,Gustavo Ledger-Wallace,Customer Support,Support Agent,EMP0248,active,2023-09-11,,gledgerwallace,active,,,,True
+EMP0173,Leopold Dimeworth,Customer Support,Support Agent,EMP0239,active,2018-11-07,,ldimeworth,active,,,,True
+EMP0174,Lavinia Denarius,Customer Support,Support Agent,EMP0249,active,2024-04-02,,ldenarius,active,,,,True
+EMP0175,Norbert Actuary-Jones,Customer Support,Support Agent,EMP0245,active,2026-06-16,,nactuaryjones,active,,,,True
+EMP0176,Dorothea Duediligence,Customer Support,Support Agent,EMP0247,active,2026-03-20,,dduediligence,active,,,,True
+EMP0177,Ebenezer Dividendson,Customer Support,Support Agent,EMP0250,active,2026-04-20,,edividendson,active,,,,True
+EMP0178,Fifi Creditman,Customer Support,Support Agent,EMP0242,active,2023-06-25,,fcreditman,active,,,,True
+EMP0179,Montgomery Duediligence,Customer Support,Support Agent,EMP0246,active,2020-01-17,,mduediligence,active,,,,True
+EMP0180,Cornelius Treasurer,Customer Support,Support Agent,EMP0249,active,2021-01-30,,ctreasurer,active,,,,True
+EMP0181,Chauncey Notional,Customer Support,Support Agent,EMP0243,active,2018-03-06,,cnotional,active,,,,True
+EMP0182,Quentin Fiduciary,Customer Support,Support Agent,EMP0250,active,2019-04-10,,qfiduciary,active,,,,True
+EMP0183,Alfonzo Chargeback,Customer Support,Support Agent,EMP0250,active,2024-07-10,,achargeback,active,,,,True
+EMP0184,Gideon Liquidity,Customer Support,Support Agent,EMP0245,active,2025-08-31,,gliquidity,active,,,,True
+EMP0185,Clementine Riskoff,Customer Support,Support Agent,EMP0246,active,2019-04-22,,criskoff,active,,,,True
+EMP0186,Tallulah Reserve-Banks,Customer Support,Support Agent,EMP0241,active,2026-03-04,,treservebanks,active,,,,True
+EMP0187,Lavinia Dividendson,Customer Support,Support Agent,EMP0245,active,2020-12-13,,ldividendson,active,,,,True
+EMP0188,Lucius Debitson,Customer Support,Support Agent,EMP0246,active,2024-03-05,,ldebitson,active,,,,True
+EMP0189,Ebenezer Compliancewell,Customer Support,Support Agent,EMP0249,active,2022-11-28,,ecompliancewell,active,,,,True
+EMP0190,Pierpont Equityhart,Customer Support,Support Agent,EMP0250,active,2019-10-27,,pequityhart,active,,,,True
+EMP0191,Aloysius Ironclaw,Customer Support,Support Agent,EMP0248,active,2025-07-03,,aironclaw,active,,,,True
+EMP0192,Isadora Notional,Customer Support,Support Agent,EMP0247,terminated,2019-07-13,2026-05-10,inotional,deprovisioned,,,,True
+EMP0193,Kip Compoundington,Customer Support,Support Agent,EMP0240,active,2021-09-02,,kcompoundington,active,,,,True
+EMP0194,Thaddeus Ledger-Wallace,Customer Support,Support Agent,EMP0250,active,2022-08-10,,tledgerwallace,active,,,,True
+EMP0195,Pomeline Interestrate,Customer Support,Support Agent,EMP0247,on_leave,2019-01-03,,pinterestrate,suspended,,,,True
+EMP0196,Xiomara Overdraft,Customer Support,Support Agent,EMP0249,active,2018-06-05,,xoverdraft,active,,,,True
+EMP0197,Xiomara Brassbottom,Customer Support,Support Agent,EMP0250,active,2022-05-04,,xbrassbottom,active,,,,True
+EMP0198,Reginald Quarterman,Customer Support,Support Agent,EMP0246,active,2021-12-15,,rquarterman,active,,,,True
+EMP0199,Odalys Krugerrand,Customer Support,Support Agent,EMP0250,active,2024-12-25,,okrugerrand,active,,,,True
+EMP0200,Ursula Amortize,Customer Support,Support Agent,EMP0249,active,2023-01-24,,uamortize,active,,,,True
+EMP0201,Archibald Auditwright,Customer Support,Support Agent,EMP0244,active,2022-05-22,,aauditwright,active,,,,False
+EMP0202,Chauncey Notional,Customer Support,Support Agent,EMP0245,active,2024-05-23,,cnotional,active,,,,True
+EMP0203,Josephine Krugerrand,Customer Support,Support Agent,EMP0248,active,2020-07-14,,jkrugerrand,active,,,,True
+EMP0204,Oswin Yieldman,Customer Support,Support Agent,EMP0246,active,2020-01-08,,oyieldman,active,,,,True
+EMP0205,Dorothea Guilderman,Customer Support,Support Agent,EMP0241,active,2023-01-27,,dguilderman,active,,,,True
+EMP0206,Ebenezer Pennywhistle,Customer Support,Support Agent,EMP0248,active,2019-08-19,,epennywhistle,active,,,,True
+EMP0207,Ursula Hedgeworth,Customer Support,Support Agent,EMP0246,active,2025-05-18,,uhedgeworth,active,,,,True
+EMP0208,Dorothea Krugerrand,Customer Support,Support Agent,EMP0244,active,2024-07-27,,dkrugerrand,active,,,,True
+EMP0209,Inigo Actuary-Jones,Customer Support,Support Agent,EMP0240,active,2023-08-04,,iactuaryjones,active,,,,True
+EMP0210,Ferdinand Underwriter,Customer Support,Support Agent,EMP0244,active,2019-07-09,,funderwriter,active,,,,True
+EMP0211,Hyacinth Overdraft,Customer Support,Support Agent,EMP0249,active,2021-10-18,,hoverdraft,active,,,,True
+EMP0212,Lucius Brassbottom,Customer Support,Support Agent,EMP0247,active,2022-10-19,,lbrassbottom,active,,,,True
+EMP0213,Bijou Underwriter,Customer Support,Support Agent,EMP0242,active,2024-08-04,,bunderwriter,active,,,,True
+EMP0214,Quincy Marginwell,Customer Support,Support Agent,EMP0239,active,2022-01-08,,qmarginwell,active,,,,True
+EMP0215,Montgomery Compoundington,Customer Support,Support Agent,EMP0249,active,2024-12-21,,mcompoundington,active,,,,True
+EMP0216,Henrietta Cashflow,Customer Support,Support Agent,EMP0246,active,2018-12-22,,hcashflow,active,,,,True
+EMP0217,Lucius Sterling,Customer Support,Support Agent,EMP0240,terminated,2022-07-16,2023-11-28,lsterling,deprovisioned,,,,True
+EMP0218,Ursula Denarius,Customer Support,Support Agent,EMP0244,active,2025-03-26,,udenarius,active,,,,True
+EMP0219,Prudence Ducatworth,Customer Support,Support Agent,EMP0243,active,2019-10-26,,pducatworth,active,,,,True
+EMP0220,Hortensia Dividendson,Customer Support,Support Agent,EMP0244,active,2020-11-25,,hdividendson,active,,,,True
+EMP0221,Josephine Hedgeworth,Customer Support,Senior Support Agent,EMP0245,active,2023-07-27,,jhedgeworth,active,,,,True
+EMP0222,Quentin Leverage,Customer Support,Senior Support Agent,EMP0242,terminated,2018-03-08,2023-10-13,qleverage,deprovisioned,,,,True
+EMP0223,Jarvis Goldbrooke,Customer Support,Senior Support Agent,EMP0242,active,2021-04-05,,jgoldbrooke,active,,,,True
+EMP0224,Hortensia Liquidity,Customer Support,Senior Support Agent,EMP0240,active,2021-05-13,,hliquidity,active,,,,True
+EMP0225,Isadora Solvency,Customer Support,Senior Support Agent,EMP0246,active,2025-12-15,,isolvency,active,,,,True
+EMP0226,Inigo Hedgeworth,Customer Support,Senior Support Agent,EMP0249,active,2024-02-20,,ihedgeworth,active,,,,True
+EMP0227,Xerxes Debitson,Customer Support,Senior Support Agent,EMP0244,active,2026-07-09,,xdebitson,active,,,,True
+EMP0228,Vivienne Dividendson,Customer Support,Senior Support Agent,EMP0250,terminated,2021-04-02,2023-10-02,vdividendson,deprovisioned,,,,False
+EMP0229,Ignatius Yieldman,Customer Support,Senior Support Agent,EMP0247,active,2019-06-25,,iyieldman,active,,,,True
+EMP0230,Gustavo Ironclaw,Customer Support,Senior Support Agent,EMP0243,active,2019-08-07,,gironclaw,active,,,,True
+EMP0231,Chauncey Collateral,Customer Support,Senior Support Agent,EMP0248,active,2021-05-16,,ccollateral,active,,,,True
+EMP0232,Dorothea Debitson,Customer Support,Senior Support Agent,EMP0248,active,2019-07-12,,ddebitson,active,,,,True
+EMP0233,Nell Interestrate,Customer Support,Senior Support Agent,EMP0248,terminated,2020-03-19,2023-06-02,ninterestrate,deprovisioned,,,,True
+EMP0234,Wilhelmina Cashflow,Customer Support,Senior Support Agent,EMP0244,active,2020-01-04,,wcashflow,active,,,,True
+EMP0235,Josephine Escudobright,Customer Support,Senior Support Agent,EMP0242,active,2019-11-29,,jescudobright,active,,,,True
+EMP0236,Desmond Overdraft,Customer Support,Senior Support Agent,EMP0248,active,2021-04-10,,doverdraft,active,,,,True
+EMP0237,Nell Compliancewell,Customer Support,Senior Support Agent,EMP0244,active,2018-05-20,,ncompliancewell,active,,,,False
+EMP0238,Kip Nickelby,Customer Support,Senior Support Agent,EMP0240,active,2021-03-09,,knickelby,active,,,,True
+EMP0239,Pierpont Compoundington,Customer Support,Support Team Lead,EMP0244,active,2023-10-14,,pcompoundington,active,,,,True
+EMP0240,Fenwick Florinsky,Customer Support,Support Team Lead,EMP0242,active,2026-04-06,,fflorinsky,active,,,,False
+EMP0241,Ziggy Escrowfield,Customer Support,Support Team Lead,EMP0246,active,2018-06-28,,zescrowfield,active,,,,True
+EMP0242,Ursula Portfolio,Customer Support,Support Team Lead,EMP0248,active,2021-05-06,,uportfolio,active,,,,True
+EMP0243,Petunia Interestrate,Customer Support,Support Team Lead,EMP0244,active,2018-03-02,,pinterestrate,active,,,,True
+EMP0244,Bernadette Notional,Customer Support,Support Team Lead,EMP0249,active,2025-06-17,,bnotional,active,,,,True
+EMP0245,Vivienne Duediligence,Customer Support,Support Team Lead,EMP0246,active,2023-07-29,,vduediligence,active,,,,True
+EMP0246,Isadora Regulatory,Customer Support,Support Team Lead,EMP0241,active,2026-05-15,,iregulatory,active,,,,True
+EMP0247,Bettina Wireroom,Customer Support,Support Ops Manager,EMP0239,active,2018-11-04,,bwireroom,active,,,,True
+EMP0248,Florentine Interestrate,Customer Support,Support Ops Manager,EMP0249,terminated,2020-01-25,2025-04-10,finterestrate,deprovisioned,,,,True
+EMP0249,Thaddeus Bondsmith,Customer Support,Support Ops Manager,EMP0243,active,2026-02-25,,tbondsmith,active,,,,True
+EMP0250,Dorothea Wireroom,Customer Support,Support Ops Manager,EMP0239,active,2022-09-06,,dwireroom,active,,,,True
+EMP0251,Rufina Collateral,Finance Ops,Accountant,EMP0299,active,2026-03-18,,rcollateral,active,rufina.collateral,,FinanceReportingReadOnly,True
+EMP0252,Octavia Treasurer,Finance Ops,Accountant,EMP0300,active,2019-01-27,,otreasurer,active,octavia.treasurer,,FinanceReportingReadOnly,True
+EMP0253,Pierpont Interestrate,Finance Ops,Accountant,EMP0300,active,2021-04-09,,pinterestrate,active,pierpont.interestrate,,FinanceReportingReadOnly,True
+EMP0254,Mortimer Portfolio,Finance Ops,Accountant,EMP0299,active,2018-07-16,,mportfolio,active,mortimer.portfolio,,FinanceReportingReadOnly,True
+EMP0255,Odalys Dividendson,Finance Ops,Accountant,EMP0299,active,2023-06-07,,odividendson,active,odalys.dividendson,,FinanceReportingReadOnly,True
+EMP0256,Clyde Portfolio,Finance Ops,Accountant,EMP0299,active,2020-02-01,,,,clyde.portfolio,,FinanceReportingReadOnly,True
+EMP0257,Jarvis Pennywhistle,Finance Ops,Accountant,EMP0300,terminated,2026-08-20,2026-08-09,jpennywhistle,deprovisioned,,,,True
+EMP0258,Harriet Buckleman,Finance Ops,Accountant,EMP0300,active,2022-07-24,,hbuckleman,active,harriet.buckleman,,FinanceReportingReadOnly,True
+EMP0259,Bartholomew Solvency,Finance Ops,Accountant,EMP0300,active,2023-10-27,,bsolvency,active,bartholomew.solvency,,FinanceReportingReadOnly,True
+EMP0260,Delphine Cashflow,Finance Ops,Accountant,EMP0300,active,2019-10-01,,dcashflow,active,delphine.cashflow,,FinanceReportingReadOnly,True
+EMP0261,Rufina Denarius,Finance Ops,Accountant,EMP0299,active,2019-07-11,,rdenarius,active,rufina.denarius,,FinanceReportingReadOnly,True
+EMP0262,Ziggy Buckleman,Finance Ops,Accountant,EMP0300,active,2023-02-02,,zbuckleman,active,ziggy.buckleman,,FinanceReportingReadOnly,False
+EMP0263,Harriet Quarterman,Finance Ops,Accountant,EMP0300,active,2020-06-24,,hquarterman,active,harriet.quarterman,,FinanceReportingReadOnly,True
+EMP0264,Odalys Ledger-Wallace,Finance Ops,Accountant,EMP0300,active,2019-04-21,,oledgerwallace,active,odalys.ledgerwallace,,FinanceReportingReadOnly,True
+EMP0265,Maribel Basispoint,Finance Ops,Accountant,EMP0300,active,2019-08-27,,mbasispoint,active,maribel.basispoint,,FinanceReportingReadOnly,True
+EMP0266,Nell Sovereign-Pitt,Finance Ops,Accountant,EMP0300,active,2026-07-03,,n.sovereignpitt,active,sovereignpitt_nell,,FinanceReportingReadOnly,True
+EMP0267,Isadora Interestrate,Finance Ops,Accountant,EMP0300,active,2025-08-13,,iinterestrate,active,isadora.interestrate,,FinanceReportingReadOnly,True
+EMP0268,Wilhelmina Reserve-Banks,Finance Ops,Accountant,EMP0300,active,2022-11-23,,wreservebanks,active,wilhelmina.reservebanks,,FinanceReportingReadOnly,True
+EMP0269,Quincy Bondsmith,Finance Ops,Financial Analyst,EMP0300,active,2022-11-18,,qbondsmith,active,quincy.bondsmith,,FinanceReportingReadOnly,True
+EMP0270,Mortimer Compliancewell,Finance Ops,Financial Analyst,EMP0300,active,2024-01-04,,mcompliancewell,active,mortimer.compliancewell,,FinanceReportingReadOnly,True
+EMP0271,Alfonzo Copperfield-Rex,Finance Ops,Financial Analyst,EMP0299,active,2026-06-14,,acopperfieldrex,active,alfonzo.copperfieldrex,platform-admins,FinanceReportingReadOnly,True
+EMP0272,Salvatore Creditman,Finance Ops,Financial Analyst,EMP0299,active,2021-03-01,,screditman,active,salvatore.creditman,,FinanceReportingReadOnly,False
+EMP0273,Lavinia Ledger-Wallace,Finance Ops,Financial Analyst,EMP0300,active,2024-06-12,,lledgerwallace,active,lavinia.ledgerwallace,,FinanceReportingReadOnly,True
+EMP0274,Cornelius Riskoff,Finance Ops,Financial Analyst,EMP0300,active,2020-11-30,,criskoff,active,cornelius.riskoff,,FinanceReportingReadOnly,True
+EMP0275,Dagny Portfolio,Finance Ops,Financial Analyst,EMP0300,active,2024-08-25,,dportfolio,active,dagny.portfolio,,FinanceReportingReadOnly,True
+EMP0276,Lavinia Auditwright,Finance Ops,Financial Analyst,EMP0299,active,2022-07-15,,lauditwright,active,lavinia.auditwright,,FinanceReportingReadOnly,True
+EMP0277,Dorothea Goldbrooke,Finance Ops,Financial Analyst,EMP0299,active,2020-12-03,,dgoldbrooke,active,dorothea.goldbrooke,,FinanceReportingReadOnly,True
+EMP0278,Oswin Overdraft,Finance Ops,Financial Analyst,EMP0300,terminated,2020-01-26,2020-11-12,ooverdraft,deprovisioned,,,,True
+EMP0279,Florentine Amortize,Finance Ops,Financial Analyst,EMP0300,active,2023-03-01,,famortize,active,florentine.amortize,,FinanceReportingReadOnly,True
+EMP0280,Dorothea Leverage,Finance Ops,Financial Analyst,EMP0300,active,2025-05-31,,dleverage,active,dorothea.leverage,,FinanceReportingReadOnly,True
+EMP0281,Wilhelmina Yieldman,Finance Ops,Financial Analyst,EMP0300,terminated,2026-07-20,2026-08-31,wyieldman,deprovisioned,,,,True
+EMP0282,Cornelius Compliancewell,Finance Ops,Financial Analyst,EMP0300,terminated,2022-10-14,2024-11-22,ccompliancewell,deprovisioned,,,,True
+EMP0283,Salvatore Sovereign-Pitt,Finance Ops,Financial Analyst,EMP0300,terminated,2024-06-14,2025-08-15,ssovereignpitt,deprovisioned,,,,True
+EMP0284,Ulysses Portfolio,Finance Ops,Payments Ops Specialist,EMP0300,terminated,2019-03-21,2022-01-16,uportfolio,deprovisioned,,,,True
+EMP0285,Gideon Riskoff,Finance Ops,Payments Ops Specialist,EMP0299,active,2026-01-24,,griskoff,active,,,,True
+EMP0286,Pomeline Equityhart,Finance Ops,Payments Ops Specialist,EMP0300,active,2025-03-12,,pequityhart,active,,,,True
+EMP0287,Bernadette Notional,Finance Ops,Payments Ops Specialist,EMP0299,active,2026-08-29,,bnotional,active,,,,True
+EMP0288,Petunia Paypernickel,Finance Ops,Payments Ops Specialist,EMP0300,active,2024-01-07,,ppaypernickel,active,,,,True
+EMP0289,Kip Basispoint,Finance Ops,Payments Ops Specialist,EMP0300,active,2024-06-09,,kbasispoint,active,,,,True
+EMP0290,Chauncey Chargeback,Finance Ops,Payments Ops Specialist,EMP0300,active,2019-02-05,,cchargeback,active,,,,True
+EMP0291,Delphine Escrowfield,Finance Ops,Payments Ops Specialist,EMP0300,active,2023-01-29,,descrowfield,active,,,,True
+EMP0292,Yolanda Wireroom,Finance Ops,Payments Ops Specialist,EMP0299,active,2023-11-26,,ywireroom,active,,,,True
+EMP0293,Nell Reserve-Banks,Finance Ops,Payments Ops Specialist,EMP0300,active,2019-03-01,,nreservebanks,active,,,,False
+EMP0294,Dagny Actuary-Jones,Finance Ops,AP/AR Clerk,EMP0299,active,2019-03-15,,dactuaryjones,active,,,,True
+EMP0295,Montgomery Liquidity,Finance Ops,AP/AR Clerk,EMP0300,active,2018-07-16,,mliquidity,active,,,,True
+EMP0296,Leopold Dividendson,Finance Ops,AP/AR Clerk,EMP0299,active,2021-12-23,,ldividendson,active,,,,True
+EMP0297,Ebenezer Guilderman,Finance Ops,AP/AR Clerk,EMP0299,active,2022-11-28,,eguilderman,active,,,,True
+EMP0298,Elmore Buckleman,Finance Ops,AP/AR Clerk,EMP0300,active,2020-05-14,,ebuckleman,active,,,,True
+EMP0299,Rosalind Talenthorpe,Finance Ops,Controller,EMP0300,active,2022-09-18,,rtalenthorpe,active,rosalind.talenthorpe,,FinanceReportingReadOnly;FinanceGLWrite,True
+EMP0300,Roscoe Collateral,Finance Ops,Controller,EMP0299,active,2023-02-17,,rcollateral,active,roscoe.collateral,,FinanceReportingReadOnly;FinanceGLWrite,True
+EMP0301,Jarvis Fiduciary,Risk & Compliance,Compliance Analyst,EMP0339,active,2023-03-25,,jfiduciary,active,jarvis.fiduciary,,ComplianceAuditReadOnly,True
+EMP0302,Millicent Sovereign-Pitt,Risk & Compliance,Compliance Analyst,EMP0339,active,2024-04-23,,msovereignpitt,active,millicent.sovereignpitt,,ComplianceAuditReadOnly,True
+EMP0303,Montgomery Overdraft,Risk & Compliance,Compliance Analyst,EMP0339,active,2021-08-15,,moverdraft,active,montgomery.overdraft,,ComplianceAuditReadOnly,True
+EMP0304,Delphine Ledger-Wallace,Risk & Compliance,Compliance Analyst,EMP0339,active,2026-01-26,,dledgerwallace,active,delphine.ledgerwallace,,ComplianceAuditReadOnly,True
+EMP0305,Vivienne Interestrate,Risk & Compliance,Compliance Analyst,EMP0340,active,2020-01-04,,vinterestrate,active,vivienne.interestrate,,ComplianceAuditReadOnly,True
+EMP0306,Odalys Portfolio,Risk & Compliance,Compliance Analyst,EMP0340,active,2025-02-10,,oportfolio,active,odalys.portfolio,,ComplianceAuditReadOnly,True
+EMP0307,Chauncey Dividendson,Risk & Compliance,Compliance Analyst,EMP0340,active,2026-05-07,,cdividendson,active,chauncey.dividendson,,ComplianceAuditReadOnly,True
+EMP0308,Ziggy Goldbrooke,Risk & Compliance,Compliance Analyst,EMP0339,active,2024-10-17,,,,ziggy.goldbrooke,,ComplianceAuditReadOnly,True
+EMP0309,Oswin Moneypenny,Risk & Compliance,Compliance Analyst,EMP0339,active,2024-08-20,,omoneypenny,active,oswin.moneypenny,,ComplianceAuditReadOnly,True
+EMP0310,Prudence Ledger-Wallace,Risk & Compliance,Compliance Analyst,EMP0340,active,2021-02-19,,pledgerwallace,active,prudence.ledgerwallace,,ComplianceAuditReadOnly,True
+EMP0311,Yolanda Vaultworth,Risk & Compliance,Compliance Analyst,EMP0340,active,2020-09-16,,yvaultworth,active,yolanda.vaultworth,,ComplianceAuditReadOnly,True
+EMP0312,Fenella Moneypenny,Risk & Compliance,Compliance Analyst,EMP0340,active,2025-04-19,,fmoneypenny,active,fenella.moneypenny,,ComplianceAuditReadOnly,True
+EMP0313,Tallulah Basispoint,Risk & Compliance,Compliance Analyst,EMP0339,active,2020-04-20,,tbasispoint,active,tallulah.basispoint,,ComplianceAuditReadOnly,True
+EMP0314,Hortensia Basispoint,Risk & Compliance,Compliance Analyst,EMP0340,active,2021-12-19,,hbasispoint,active,hortensia.basispoint,,ComplianceAuditReadOnly,True
+EMP0315,Octavia Hedgeworth,Risk & Compliance,Compliance Analyst,EMP0339,active,2024-03-12,,t.hedgeworth,active,hedgeworth_tavi,,ComplianceAuditReadOnly,True
+EMP0316,Kip Portfolio,Risk & Compliance,Risk Analyst,EMP0340,active,2024-07-09,,kportfolio,active,kip.portfolio,,ComplianceAuditReadOnly,True
+EMP0317,Kip Brassbottom,Risk & Compliance,Risk Analyst,EMP0339,active,2026-09-05,,kbrassbottom,active,kip.brassbottom,,ComplianceAuditReadOnly,True
+EMP0318,Florentine Florinsky,Risk & Compliance,Risk Analyst,EMP0339,active,2019-03-03,,fflorinsky,active,florentine.florinsky,,ComplianceAuditReadOnly,True
+EMP0319,Hyacinth Leverage,Risk & Compliance,Risk Analyst,EMP0340,active,2023-12-20,,hleverage,active,hyacinth.leverage,,ComplianceAuditReadOnly,True
+EMP0320,Gwendolyn Amortization-Brown,Risk & Compliance,Risk Analyst,EMP0339,active,2024-01-15,,gamortizationbrown,active,gwendolyn.amortizationbrown,platform-admins,ComplianceAuditReadOnly,True
+EMP0321,Inigo Nickelby,Risk & Compliance,Risk Analyst,EMP0339,active,2025-01-02,,inickelby,active,inigo.nickelby,,ComplianceAuditReadOnly,True
+EMP0322,Millicent Portfolio,Risk & Compliance,Risk Analyst,EMP0339,active,2023-11-12,,mportfolio,active,millicent.portfolio,,ComplianceAuditReadOnly,True
+EMP0323,Ebenezer Ledger-Wallace,Risk & Compliance,Risk Analyst,EMP0339,active,2020-06-16,,eledgerwallace,active,ebenezer.ledgerwallace,,ComplianceAuditReadOnly,True
+EMP0324,Gwendolyn Goldbrooke,Risk & Compliance,Risk Analyst,EMP0340,active,2021-04-08,,ggoldbrooke,active,gwendolyn.goldbrooke,,ComplianceAuditReadOnly,True
+EMP0325,Dagny Notional,Risk & Compliance,Risk Analyst,EMP0339,active,2020-11-29,,dnotional,active,dagny.notional,,ComplianceAuditReadOnly,True
+EMP0326,Nell Pennywhistle,Risk & Compliance,Risk Analyst,EMP0340,active,2024-05-24,,npennywhistle,active,nell.pennywhistle,,ComplianceAuditReadOnly,True
+EMP0327,Isadora Portfolio,Risk & Compliance,Risk Analyst,EMP0340,active,2020-12-28,,iportfolio,active,isadora.portfolio,,ComplianceAuditReadOnly,True
+EMP0328,Cornelius Custodian,Risk & Compliance,AML Analyst,EMP0340,active,2022-12-30,,ccustodian,active,cornelius.custodian,,ComplianceAuditReadOnly,True
+EMP0329,Clementine Basispoint,Risk & Compliance,AML Analyst,EMP0339,active,2020-06-15,,cbasispoint,active,clementine.basispoint,,ComplianceAuditReadOnly,True
+EMP0330,Ambrose Hedgeworth,Risk & Compliance,AML Analyst,EMP0339,active,2021-12-07,,ahedgeworth,active,ambrose.hedgeworth,,ComplianceAuditReadOnly,True
+EMP0331,Gustavo Paypernickel,Risk & Compliance,AML Analyst,EMP0339,active,2021-08-09,,gpaypernickel,active,gustavo.paypernickel,,ComplianceAuditReadOnly,True
+EMP0332,Clementine Obolstone,Risk & Compliance,AML Analyst,EMP0340,active,2025-11-16,,cobolstone,active,clementine.obolstone,,ComplianceAuditReadOnly,True
+EMP0333,Ebenezer Auditwright,Risk & Compliance,AML Analyst,EMP0340,active,2020-01-01,,eauditwright,active,ebenezer.auditwright,,ComplianceAuditReadOnly,True
+EMP0334,Norbert Sterling,Risk & Compliance,AML Analyst,EMP0340,active,2022-06-20,,nsterling,active,norbert.sterling,,ComplianceAuditReadOnly,True
+EMP0335,Aloysius Pennywhistle,Risk & Compliance,AML Analyst,EMP0340,active,2025-02-14,,apennywhistle,active,aloysius.pennywhistle,,ComplianceAuditReadOnly,True
+EMP0336,Desmond Silverstack,Risk & Compliance,Internal Auditor,EMP0339,active,2025-11-06,,dsilverstack,active,desmond.silverstack,,ComplianceAuditReadOnly,True
+EMP0337,Dagny Vaultworth,Risk & Compliance,Internal Auditor,EMP0339,terminated,2020-05-29,2022-03-08,dvaultworth,deprovisioned,,,,True
+EMP0338,Bartholomew Chargeback,Risk & Compliance,Internal Auditor,EMP0340,terminated,2025-07-28,2026-03-15,bchargeback,deprovisioned,,,,True
+EMP0339,Dagny Escudobright,Risk & Compliance,Compliance Officer,EMP0340,terminated,2024-03-20,2025-07-02,descudobright,deprovisioned,,,,True
+EMP0340,Elmore Vaultworth,Risk & Compliance,Compliance Officer,EMP0339,active,2018-10-14,,evaultworth,active,elmore.vaultworth,,ComplianceAuditReadOnly,True
+EMP0341,Tallulah Compliancewell,Sales,Account Executive,EMP0377,active,2018-06-06,,tcompliancewell,active,,,,True
+EMP0342,Desmond Duediligence,Sales,Account Executive,EMP0379,active,2021-06-09,,dduediligence,active,,,,True
+EMP0343,Fenwick Goldbrooke,Sales,Account Executive,EMP0377,active,2022-12-06,,fgoldbrooke,active,,,,True
+EMP0344,Dorothea Goldbrooke,Sales,Account Executive,EMP0375,active,2020-01-06,,dgoldbrooke,active,,,,True
+EMP0345,Xerxes Amortization-Brown,Sales,Account Executive,EMP0377,active,2024-05-30,,xamortizationbrown,active,,,,True
+EMP0346,Wilhelmina Basispoint,Sales,Account Executive,EMP0376,active,2022-11-07,,wbasispoint,active,,,,True
+EMP0347,Clementine Solvency,Sales,Account Executive,EMP0378,active,2023-04-18,,csolvency,active,,,,True
+EMP0348,Vivienne Nickelby,Sales,Account Executive,EMP0377,terminated,2026-07-03,2026-09-04,vnickelby,deprovisioned,,,,True
+EMP0349,Beatrix Actuary-Jones,Sales,Account Executive,EMP0376,terminated,2020-12-20,2023-01-13,bactuaryjones,deprovisioned,,,,True
+EMP0350,Kimberella Regulatory,Sales,Account Executive,EMP0375,terminated,2020-08-18,2022-08-27,kregulatory,deprovisioned,,,,True
+EMP0351,Waverly Sovereign-Pitt,Sales,Account Executive,EMP0379,active,2020-04-17,,wsovereignpitt,active,,,,True
+EMP0352,Fifi Portfolio,Sales,Account Executive,EMP0378,active,2024-09-03,,fportfolio,active,,,,True
+EMP0353,Sylvester Liquidity,Sales,Account Executive,EMP0379,active,2024-06-05,,sliquidity,active,,,,True
+EMP0354,Xerxes Compliancewell,Sales,Account Executive,EMP0376,active,2022-04-17,,xcompliancewell,active,,,,True
+EMP0355,Lavinia Liquidity,Sales,Account Executive,EMP0379,active,2018-08-28,,lliquidity,active,,,,True
+EMP0356,Oswin Pennywhistle,Sales,Account Executive,EMP0376,active,2021-09-27,,opennywhistle,active,,,,True
+EMP0357,Marigold Portfolio,Sales,Account Executive,EMP0379,active,2022-09-18,,mportfolio,active,,,,False
+EMP0358,Elmore Reserve-Banks,Sales,Account Executive,EMP0378,active,2025-05-07,,ereservebanks,active,,,,True
+EMP0359,Reginald Dividendson,Sales,Account Executive,EMP0376,active,2019-05-31,,rdividendson,active,,,,True
+EMP0360,Cassius Riskoff,Sales,Account Executive,EMP0378,active,2023-09-18,,criskoff,active,,,,True
+EMP0361,Pomeline Chargeback,Sales,Account Executive,EMP0377,on_leave,2025-05-22,,pchargeback,suspended,,,,True
+EMP0362,Percival Buckleman,Sales,Account Executive,EMP0377,active,2023-03-09,,pbuckleman,active,,,,True
+EMP0363,Octavia Krugerrand,Sales,Sales Development Rep,EMP0378,active,2024-08-25,,okrugerrand,active,,,,True
+EMP0364,Lavinia Regulatory,Sales,Sales Development Rep,EMP0377,active,2021-09-16,,lregulatory,active,,,,False
+EMP0365,Oswin Collateral,Sales,Sales Development Rep,EMP0379,active,2019-01-03,,ocollateral,active,,,,True
+EMP0366,Pomeline Reconcile,Sales,Sales Development Rep,EMP0376,active,2023-05-05,,preconcile,active,,,,True
+EMP0367,Fenwick Creditman,Sales,Sales Development Rep,EMP0379,terminated,2021-04-11,2022-12-03,fcreditman,deprovisioned,,,,True
+EMP0368,Montgomery Dimeworth,Sales,Sales Development Rep,EMP0379,active,2021-06-23,,mdimeworth,active,,,,True
+EMP0369,Petunia Amortize,Sales,Sales Development Rep,EMP0376,active,2022-03-21,,pamortize,active,,,,True
+EMP0370,Ferdinand Hedgeworth,Sales,Sales Development Rep,EMP0379,active,2025-01-23,,fhedgeworth,active,,,,True
+EMP0371,Vivienne Florinsky,Sales,Sales Development Rep,EMP0379,active,2025-01-12,,vflorinsky,active,,,,True
+EMP0372,Winifred Escrowfield,Sales,Sales Development Rep,EMP0379,active,2022-02-12,,wescrowfield,active,,,,True
+EMP0373,Barnaby Chargeback,Sales,Sales Development Rep,EMP0375,active,2025-02-21,,bchargeback,active,,,,True
+EMP0374,Harriet Actuary-Jones,Sales,Sales Development Rep,EMP0378,active,2026-04-15,,hactuaryjones,active,,,,True
+EMP0375,Quentin Reserve-Banks,Sales,Sales Manager,EMP0376,active,2026-06-01,,qreservebanks,active,,,,True
+EMP0376,Xerxes Denarius,Sales,Sales Manager,EMP0377,active,2020-04-17,,xdenarius,active,,,,True
+EMP0377,Waverly Paypernickel,Sales,Sales Manager,EMP0376,active,2021-07-11,,wpaypernickel,active,,,,True
+EMP0378,Barnaby Denarius,Sales,Sales Manager,EMP0376,active,2019-10-22,,bdenarius,active,,,,True
+EMP0379,Ignatius Krugerrand,Sales,Sales Manager,EMP0378,active,2024-08-04,,ikrugerrand,active,,,,True
+EMP0380,Bartholomew Sterling,Sales,Partnerships Lead,EMP0379,active,2020-12-07,,bsterling,active,,,,True
+EMP0381,Josephine Notional,Marketing,Content Specialist,EMP0402,active,2026-03-10,,jnotional,active,,,,True
+EMP0382,Pomeline Actuary-Jones,Marketing,Content Specialist,EMP0402,active,2018-04-28,,pactuaryjones,active,,,,True
+EMP0383,Bettina Debitson,Marketing,Content Specialist,EMP0401,active,2019-12-26,,bdebitson,active,,,,True
+EMP0384,Gwendolyn Ducatworth,Marketing,Content Specialist,EMP0403,active,2019-01-07,,gducatworth,active,,,,True
+EMP0385,Isadora Escudobright,Marketing,Content Specialist,EMP0399,active,2018-09-15,,iescudobright,active,,,,True
+EMP0386,Hortensia Dimeworth,Marketing,Content Specialist,EMP0402,active,2021-02-04,,hdimeworth,active,,,,True
+EMP0387,Millicent Solvency,Marketing,Content Specialist,EMP0402,active,2021-03-07,,msolvency,active,,,,True
+EMP0388,Gustavo Equityhart,Marketing,Content Specialist,EMP0402,active,2024-07-31,,gequityhart,active,,,,True
+EMP0389,Montgomery Pennywhistle,Marketing,Content Specialist,EMP0399,active,2023-01-27,,mpennywhistle,active,,,,True
+EMP0390,Xerxes Escudobright,Marketing,Content Specialist,EMP0399,active,2018-06-04,,xescudobright,active,,,,True
+EMP0391,Seraphina Guilderman,Marketing,Growth Marketer,EMP0401,active,2023-03-19,,sguilderman,active,,,,True
+EMP0392,Gwendolyn Paypernickel,Marketing,Growth Marketer,EMP0401,active,2021-10-03,,gpaypernickel,active,,,,False
+EMP0393,Chauncey Wireroom,Marketing,Growth Marketer,EMP0401,active,2019-11-14,,cwireroom,active,,,,True
+EMP0394,Chauncey Pennywhistle,Marketing,Growth Marketer,EMP0401,active,2023-04-02,,cpennywhistle,active,,,,True
+EMP0395,Florentine Riskoff,Marketing,Growth Marketer,EMP0403,active,2021-05-31,,friskoff,active,,,,True
+EMP0396,Mortimer Yieldman,Marketing,Growth Marketer,EMP0403,on_leave,2025-04-17,,myieldman,suspended,,,,True
+EMP0397,Dorothea Leverage,Marketing,Growth Marketer,EMP0399,active,2023-12-30,,dleverage,active,,,,True
+EMP0398,Gustavo Buckleman,Marketing,Growth Marketer,EMP0400,on_leave,2022-02-27,,gbuckleman,suspended,,,,True
+EMP0399,Sylvester Amortize,Marketing,Marketing Manager,EMP0401,active,2024-11-24,,samortize,active,,,,True
+EMP0400,Gwendolyn Bondsmith,Marketing,Marketing Manager,EMP0403,active,2023-12-30,,gbondsmith,active,,,,True
+EMP0401,Vernon Brassbottom,Marketing,Marketing Manager,EMP0402,active,2022-06-22,,vbrassbottom,active,,,,True
+EMP0402,Marigold Creditman,Marketing,Marketing Manager,EMP0401,on_leave,2023-07-12,,mcreditman,suspended,,,,False
+EMP0403,Ambrose Talenthorpe,Marketing,Marketing Manager,EMP0402,active,2020-07-02,,atalenthorpe,active,,,,True
+EMP0404,Harriet Auditwright,Marketing,Brand Designer,EMP0402,active,2026-06-28,,hauditwright,active,,,,True
+EMP0405,Delphine Interestrate,Marketing,Brand Designer,EMP0403,active,2025-08-05,,dinterestrate,active,,,,True
+EMP0406,Sylvester Reserve-Banks,IT & Security,IT Support Specialist,EMP0435,active,2019-03-18,,sreservebanks,active,sylvester.reservebanks,platform-admins,ITSupportIAMReadOnly,True
+EMP0407,Lucius Escudobright,IT & Security,IT Support Specialist,EMP0435,active,2023-05-28,,lescudobright,active,lucius.escudobright,,ITSupportIAMReadOnly,True
+EMP0408,Quincy Reserve-Banks,IT & Security,IT Support Specialist,EMP0435,active,2025-05-05,,qreservebanks,active,quincy.reservebanks,,ITSupportIAMReadOnly,True
+EMP0409,Ursula Wireroom,IT & Security,IT Support Specialist,EMP0435,terminated,2019-07-14,2022-04-18,uwireroom,deprovisioned,,,,True
+EMP0410,Pierpont Vaultworth,IT & Security,IT Support Specialist,EMP0434,active,2021-04-27,,pvaultworth,active,pierpont.vaultworth,,ITSupportIAMReadOnly,True
+EMP0411,Prudence Guilderman,IT & Security,IT Support Specialist,EMP0435,active,2018-07-30,,pguilderman,active,prudence.guilderman,,ITSupportIAMReadOnly,True
+EMP0412,Cassius Vaultworth,IT & Security,IT Support Specialist,EMP0435,active,2026-07-29,,c.vaultworth,active,vaultworth_cass,,ITSupportIAMReadOnly,True
+EMP0413,Prudence Amortization-Brown,IT & Security,IT Support Specialist,EMP0434,active,2025-03-04,,pamortizationbrown,active,prudence.amortizationbrown,,ITSupportIAMReadOnly,True
+EMP0414,Bijou Compliancewell,IT & Security,IT Support Specialist,EMP0435,active,2019-02-13,,bcompliancewell,active,bijou.compliancewell,,ITSupportIAMReadOnly,True
+EMP0415,Quentin Amortize,IT & Security,IT Support Specialist,EMP0434,active,2022-09-11,,qamortize,active,quentin.amortize,platform-admins,ITSupportIAMReadOnly,True
+EMP0416,Henrietta Vaultworth,IT & Security,Security Engineer,EMP0435,active,2018-06-28,,hvaultworth,active,henrietta.vaultworth,,SecurityToolingPolicy,True
+EMP0417,Barnaby Auditwright,IT & Security,Security Engineer,EMP0434,active,2022-04-15,,bauditwright,active,barnaby.auditwright,,SecurityToolingPolicy,True
+EMP0418,Fenwick Pennywhistle,IT & Security,Security Engineer,EMP0435,active,2025-09-26,,fpennywhistle,active,fenwick.pennywhistle,,SecurityToolingPolicy,True
+EMP0419,Octavia Underwriter,IT & Security,Security Engineer,EMP0435,active,2023-04-26,,ounderwriter,active,octavia.underwriter,,SecurityToolingPolicy,True
+EMP0420,Ebenezer Amortization-Brown,IT & Security,Security Engineer,EMP0434,active,2024-10-16,,e.amortizationbrown,active,amortizationbrown_eb,,SecurityToolingPolicy,False
+EMP0421,Kip Compoundington,IT & Security,Security Engineer,EMP0434,active,2021-07-19,,kcompoundington,active,kip.compoundington,,SecurityToolingPolicy,True
+EMP0422,Lucius Fiduciary,IT & Security,Security Engineer,EMP0435,active,2026-03-18,,l.fiduciary,active,fiduciary_lucius,,SecurityToolingPolicy,True
+EMP0423,Fenwick Basispoint,IT & Security,Security Engineer,EMP0435,terminated,2026-07-26,2026-08-13,fbasispoint,deprovisioned,,,,True
+EMP0424,Waverly Leverage,IT & Security,SecOps Analyst,EMP0434,active,2022-04-07,,wleverage,active,waverly.leverage,,SecurityToolingPolicy,True
+EMP0425,Bernadette Dimeworth,IT & Security,SecOps Analyst,EMP0434,terminated,2020-07-19,2023-08-08,bdimeworth,deprovisioned,,,,False
+EMP0426,Bettina Ironclaw,IT & Security,SecOps Analyst,EMP0435,active,2024-08-05,,bironclaw,active,bettina.ironclaw,,SecurityToolingPolicy,True
+EMP0427,Rufina Nickelby,IT & Security,SecOps Analyst,EMP0435,active,2023-09-01,,rnickelby,active,rufina.nickelby,,SecurityToolingPolicy,True
+EMP0428,Ulysses Goldbrooke,IT & Security,SecOps Analyst,EMP0434,active,2020-01-13,,u.goldbrooke,active,goldbrooke_uly,,SecurityToolingPolicy,True
+EMP0429,Petunia Escudobright,IT & Security,SecOps Analyst,EMP0434,active,2023-06-17,,pescudobright,active,petunia.escudobright,,SecurityToolingPolicy,True
+EMP0430,Cassius Dimeworth,IT & Security,IAM Administrator,EMP0435,active,2018-09-26,,cdimeworth,active,cassius.dimeworth,platform-admins,IAMAdminScopedPolicy,True
+EMP0431,Ophelia Collateral,IT & Security,IAM Administrator,EMP0434,active,2025-03-29,,ocollateral,active,ophelia.collateral,platform-admins,IAMAdminScopedPolicy,True
+EMP0432,Petunia Obolstone,IT & Security,IAM Administrator,EMP0434,active,2020-07-15,,pobolstone,active,petunia.obolstone,,IAMAdminScopedPolicy,True
+EMP0433,Quentin Duediligence,IT & Security,IAM Administrator,EMP0434,active,2019-04-16,,qduediligence,active,quentin.duediligence,platform-admins,IAMAdminScopedPolicy,True
+EMP0434,Ferdinand Sterling,IT & Security,Security Manager,EMP0435,active,2018-05-23,,fsterling,active,ferdinand.sterling,platform-admins,SecurityToolingPolicy,True
+EMP0435,Kip Vaultworth,IT & Security,Security Manager,EMP0434,active,2019-06-08,,kvaultworth,active,kip.vaultworth,platform-admins,SecurityToolingPolicy,True
+EMP0436,Marigold Amortization-Brown,Product,Product Manager,EMP0491,active,2024-08-17,,mamortizationbrown,active,marigold.amortizationbrown,,ProductAnalyticsReadOnly,True
+EMP0437,Desmond Custodian,Product,Product Manager,EMP0498,active,2020-12-02,,dcustodian,active,desmond.custodian,,ProductAnalyticsReadOnly,True
+EMP0438,Ferdinand Dimeworth,Product,Product Manager,EMP0493,active,2020-11-03,,,,ferdinand.dimeworth,,ProductAnalyticsReadOnly,True
+EMP0439,Alfonzo Interestrate,Product,Product Manager,EMP0496,active,2025-01-20,,ainterestrate,active,alfonzo.interestrate,,ProductAnalyticsReadOnly,True
+EMP0440,Montgomery Treasurer,Product,Product Manager,EMP0498,active,2019-03-30,,mtreasurer,active,montgomery.treasurer,,ProductAnalyticsReadOnly,True
+EMP0441,Tallulah Actuary-Jones,Product,Product Manager,EMP0493,active,2021-08-19,,tactuaryjones,active,tallulah.actuaryjones,platform-admins,ProductAnalyticsReadOnly,True
+EMP0442,Yolanda Cashflow,Product,Product Manager,EMP0492,active,2023-04-26,,ycashflow,active,yolanda.cashflow,,ProductAnalyticsReadOnly,True
+EMP0443,Mortimer Compoundington,Product,Product Manager,EMP0499,active,2026-02-25,,mcompoundington,active,mortimer.compoundington,,ProductAnalyticsReadOnly,True
+EMP0444,Ziggy Silverstack,Product,Product Manager,EMP0497,active,2023-03-08,,zsilverstack,active,ziggy.silverstack,,ProductAnalyticsReadOnly,True
+EMP0445,Ophelia Brassbottom,Product,Product Manager,EMP0499,terminated,2019-08-12,2020-05-16,obrassbottom,deprovisioned,,,,True
+EMP0446,Florentine Amortize,Product,Product Designer,EMP0497,active,2020-01-07,,famortize,active,,,,True
+EMP0447,Salvatore Cashflow,Product,Product Designer,EMP0497,active,2023-08-28,,scashflow,active,,,,True
+EMP0448,Lavinia Compoundington,Product,Product Designer,EMP0495,active,2021-04-05,,lcompoundington,active,,,,True
+EMP0449,Rosalind Overdraft,Product,Product Designer,EMP0493,active,2021-01-21,,roverdraft,active,,,,True
+EMP0450,Chauncey Sterling,Product,Product Designer,EMP0499,active,2018-04-29,,csterling,active,,,,True
+EMP0451,Lucius Dividendson,Product,Product Designer,EMP0492,on_leave,2021-11-26,,ldividendson,suspended,,,,True
+EMP0452,Alfonzo Interestrate,Product,UX Researcher,EMP0492,active,2019-09-13,,ainterestrate,active,,,,True
+EMP0453,Percival Reconcile,Product,UX Researcher,EMP0495,active,2018-12-22,,preconcile,active,,,,True
+EMP0454,Bartholomew Overdraft,Product,UX Researcher,EMP0496,active,2020-11-02,,boverdraft,active,,,,True
+EMP0455,Delphine Wireroom,Product,UX Researcher,EMP0494,active,2019-07-10,,dwireroom,active,,,,True
+EMP0456,Zinnia Escudobright,Legal,Corporate Counsel,EMP0495,active,2018-12-31,,zescudobright,active,,,,True
+EMP0457,Kip Fiduciary,Legal,Corporate Counsel,EMP0495,active,2020-08-18,,kfiduciary,active,,,,True
+EMP0458,Delphine Reconcile,Legal,Corporate Counsel,EMP0500,active,2023-05-01,,dreconcile,active,,,,True
+EMP0459,Quentin Marginwell,Legal,Corporate Counsel,EMP0493,active,2025-01-23,,qmarginwell,active,,,,True
+EMP0460,Beatrix Reconcile,Legal,Corporate Counsel,EMP0497,terminated,2021-11-26,2025-11-24,breconcile,deprovisioned,,,,True
+EMP0461,Maribel Solvency,Legal,Paralegal,EMP0491,active,2020-12-31,,msolvency,active,,,,True
+EMP0462,Sylvester Actuary-Jones,Legal,Paralegal,EMP0492,active,2018-09-25,,sactuaryjones,active,,,,True
+EMP0463,Jarvis Florinsky,Legal,Paralegal,EMP0497,active,2025-11-07,,jflorinsky,active,,,,True
+EMP0464,Bartholomew Custodian,Legal,Paralegal,EMP0496,active,2022-09-24,,bcustodian,active,,,,True
+EMP0465,Fifi Underwriter,Legal,Paralegal,EMP0496,active,2024-10-21,,funderwriter,active,,,,True
+EMP0466,Rufina Paypernickel,Legal,Paralegal,EMP0496,active,2023-03-12,,rpaypernickel,active,,,,True
+EMP0467,Gustavo Moneypenny,Legal,Contracts Manager,EMP0498,active,2020-05-07,,gmoneypenny,active,,,,True
+EMP0468,Roscoe Brassbottom,Legal,Contracts Manager,EMP0493,active,2021-05-19,,rbrassbottom,active,,,,True
+EMP0469,Fenwick Guilderman,Legal,Contracts Manager,EMP0500,active,2019-01-08,,fguilderman,active,,,,True
+EMP0470,Hyacinth Brassbottom,Legal,Contracts Manager,EMP0498,active,2020-04-15,,hbrassbottom,active,,,,True
+EMP0471,Henrietta Fiduciary,HR & People,HR Business Partner,EMP0494,active,2026-06-03,,hfiduciary,active,,,,True
+EMP0472,Ferdinand Reconcile,HR & People,HR Business Partner,EMP0496,active,2024-01-27,,freconcile,active,,,,True
+EMP0473,Percival Florinsky,HR & People,HR Business Partner,EMP0496,active,2026-04-30,,pflorinsky,active,,,,True
+EMP0474,Dagny Yieldman,HR & People,HR Business Partner,EMP0498,active,2021-04-23,,dyieldman,active,,,,True
+EMP0475,Tallulah Compliancewell,HR & People,HR Business Partner,EMP0491,active,2021-10-16,,tcompliancewell,active,,,,True
+EMP0476,Henrietta Fiduciary,HR & People,HR Business Partner,EMP0493,active,2021-03-30,,hfiduciary,active,,,,True
+EMP0477,Ophelia Escudobright,HR & People,HR Business Partner,EMP0498,active,2021-10-17,,oescudobright,active,,,,False
+EMP0478,Ebenezer Krugerrand,HR & People,HR Business Partner,EMP0497,active,2022-12-12,,ekrugerrand,active,,,,True
+EMP0479,Maribel Collateral,HR & People,Recruiter,EMP0499,active,2026-07-11,,mcollateral,active,,,,True
+EMP0480,Elmore Interestrate,HR & People,Recruiter,EMP0498,active,2023-10-18,,einterestrate,active,,,,False
+EMP0481,Bartholomew Liquidity,HR & People,Recruiter,EMP0491,active,2020-11-19,,bliquidity,active,,,,True
+EMP0482,Barnaby Ledger-Wallace,HR & People,Recruiter,EMP0494,active,2021-03-06,,bledgerwallace,active,,,,True
+EMP0483,Ebenezer Duediligence,HR & People,Recruiter,EMP0491,active,2021-06-23,,eduediligence,active,,,,True
+EMP0484,Winifred Debitson,HR & People,Recruiter,EMP0500,active,2022-02-11,,wdebitson,active,,,,True
+EMP0485,Hortensia Actuary-Jones,HR & People,Recruiter,EMP0494,terminated,2022-01-06,2024-12-06,hactuaryjones,deprovisioned,,,,True
+EMP0486,Vernon Leverage,HR & People,Recruiter,EMP0495,active,2022-04-09,,vleverage,active,,,,True
+EMP0487,Bettina Escudobright,HR & People,People Ops Coordinator,EMP0499,active,2023-02-02,,bescudobright,active,,,,True
+EMP0488,Delphine Compliancewell,HR & People,People Ops Coordinator,EMP0498,active,2026-05-07,,dcompliancewell,active,,,,True
+EMP0489,Fenwick Ironclaw,HR & People,People Ops Coordinator,EMP0497,active,2026-06-01,,fironclaw,active,,,,True
+EMP0490,Leopold Dividendson,HR & People,People Ops Coordinator,EMP0500,active,2024-12-19,,ldividendson,active,,,,True
+EMP0491,Rufina Collateral,Executive,Chief Executive Officer,,active,2025-11-16,,rcollateral,active,,,,True
+EMP0492,Ulysses Pennywhistle,Executive,Chief Financial Officer,EMP0491,active,2025-10-16,,upennywhistle,active,,,,True
+EMP0493,Rosalind Reconcile,Executive,Chief Technology Officer,EMP0491,active,2019-04-06,,rreconcile,active,rosalind.reconcile,,EngineeringS3ReadWrite,True
+EMP0494,Xerxes Nickelby,Executive,Chief Operating Officer,EMP0491,active,2021-11-04,,xnickelby,active,,,,True
+EMP0495,Lucius Overdraft,Executive,Chief Information Security Officer,EMP0491,active,2020-12-13,,loverdraft,active,lucius.overdraft,platform-admins,SecurityToolingPolicy,True
+EMP0496,Bartholomew Copperfield-Rex,Executive,Chief Product Officer,EMP0491,terminated,2022-09-03,2025-10-18,bcopperfieldrex,deprovisioned,,,,True
+EMP0497,Jarvis Krugerrand,Executive,Chief Risk Officer,EMP0491,active,2025-04-07,,jkrugerrand,active,jarvis.krugerrand,,ComplianceAuditReadOnly,True
+EMP0498,Nell Fiduciary,Executive,Chief Marketing Officer,EMP0491,active,2019-03-16,,nfiduciary,active,,,,True
+EMP0499,Lavinia Bondsmith,Executive,VP Engineering,EMP0491,terminated,2020-02-09,2024-11-03,lbondsmith,deprovisioned,,,,True
+EMP0500,Ophelia Compoundington,Executive,VP Sales,EMP0491,terminated,2019-08-02,2024-04-09,ocompoundington,deprovisioned,,,,True
