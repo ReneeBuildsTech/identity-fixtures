@@ -27,6 +27,23 @@ activity = load_activity()      # ~75k CloudTrail-style events, 180-day window
 ground_truth = load_ground_truth()  # answer key -- see warning below
 ```
 
+GCP-side data (bindings use real GCP predefined role names with real
+permissions -- see `docs/SCHEMA.md`'s "GCP-side files" section for why
+that's a deliberately different, stronger approach than the AWS side's
+fictional policy names):
+
+```python
+from identity_fixtures import (
+    load_gcp_iam_bindings, load_gcp_service_accounts,
+    load_gcp_activity, load_gcp_ground_truth,
+)
+
+gcp_bindings = load_gcp_iam_bindings()      # role bindings, org/folder/project hierarchy
+gcp_service_accounts = load_gcp_service_accounts()  # synthetic NHI service accounts
+gcp_activity = load_gcp_activity()          # Admin-Activity-equivalent events, 180-day window
+gcp_ground_truth = load_gcp_ground_truth()  # answer key -- same rule as load_ground_truth()
+```
+
 **`load_ground_truth()` is an answer key, not an input feature.** It exists
 to score a detection engine's output or as supervised-training labels. If
 your pipeline reads it to decide what to flag, it's reading the answer key,
@@ -52,6 +69,19 @@ This mirrors a real pattern found and fixed in `multicloud-identity-governance`
 `AdministratorAccess`, shadowing a separately-scoped `GRCPlatformPolicy`) --
 the fixture is modeled directly on that finding rather than an invented
 scenario.
+
+- **GCP shadowed bindings**: the same shadowing pattern, GCP-native --
+  a narrow project-level role binding shadowed by a broader folder- or
+  org-level binding via GCP's real IAM hierarchy inheritance.
+- **Unused service-account keys**: a live GCP service-account key that
+  exists but is never exercised in the activity window -- an NHI
+  key-hygiene finding with no AWS-side analog in this fixture.
+
+AWS's other four case types (naming_drift, stale_identity_map,
+orphaned_no_okta, unmapped_live_user) are deliberately not ported to GCP
+-- they're about HR/Okta/AWS-username reconciliation, a different problem
+than IAM entitlement, and don't have a natural GCP equivalent (see
+`docs/SCHEMA.md`).
 
 ## Regenerating the data
 

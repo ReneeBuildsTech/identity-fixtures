@@ -57,3 +57,46 @@ def load_ground_truth() -> pd.DataFrame:
     reading the answer key. Keep it on the evaluation side of the wall.
     """
     return _read_csv("ground_truth.csv")
+
+
+def load_gcp_iam_bindings() -> pd.DataFrame:
+    """GCP IAM role bindings for both human identities (principal_ref is
+    an employee_id, joins to load_roster()) and service accounts
+    (principal_ref is a sa_id, joins to load_gcp_service_accounts()).
+    hierarchy_level/hierarchy_id record WHERE in the org -> folder ->
+    project hierarchy each binding lives -- real GCP IAM inherits
+    permissions down this hierarchy, which is what makes a narrow
+    project-level binding shadowable by a broader folder/org-level one."""
+    return _read_csv("gcp_iam_bindings.csv")
+
+
+def load_gcp_service_accounts() -> pd.DataFrame:
+    """Synthetic GCP service accounts (non-human identities) -- no
+    department/manager/hire_date the way roster.csv's employees have,
+    so they're their own table rather than forced into roster.csv's
+    shape. key_created_date/key_last_used_date are None for a service
+    account using workload identity federation (no long-lived key to go
+    stale) -- distinct from key_last_used_date being None while
+    key_created_date is set, which means a live key nobody has used
+    (see load_gcp_ground_truth's unused_service_account_key case)."""
+    return _read_csv("gcp_service_accounts.csv")
+
+
+def load_gcp_activity() -> pd.DataFrame:
+    """GCP audit-log-style activity, scoped to Admin-Activity-equivalent
+    events only (IAM policy changes for humans; routine real-permission
+    usage for service accounts, which is what determines whether a key
+    is actually being used) -- see generation/gcp_activity.py's
+    docstring for why this is narrower in scope than load_activity()'s
+    full CloudTrail-style log."""
+    raw = resources.files(_DATA_PACKAGE).joinpath("gcp_activity.parquet").read_bytes()
+    return pd.read_parquet(BytesIO(raw))
+
+
+def load_gcp_ground_truth() -> pd.DataFrame:
+    """The GCP-side answer key: principal_ref (employee_id or sa_id) ->
+    principal_type -> case_type -> notes. Same evaluation-side-of-the-wall
+    rule as load_ground_truth() -- covers only GCP-eligible principals
+    (identities with at least one gcp_iam_bindings row), not every
+    employee in the roster."""
+    return _read_csv("gcp_ground_truth.csv")

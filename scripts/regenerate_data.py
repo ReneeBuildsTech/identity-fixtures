@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """
 regenerate_data.py -- rebuilds roster.csv, identity_map.csv, ground_truth.csv,
-and activity.parquet from the generators in src/identity_fixtures/generation/.
+activity.parquet, and the GCP-side files (gcp_iam_bindings.csv,
+gcp_service_accounts.csv, gcp_ground_truth.csv, gcp_activity.parquet)
+from the generators in src/identity_fixtures/generation/.
 
 Usage:
     python scripts/regenerate_data.py [--seed N]
@@ -22,6 +24,10 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from identity_fixtures.generation import build_roster, build_activity, DEFAULT_SEED  # noqa: E402
+from identity_fixtures.generation.gcp_roster import (  # noqa: E402
+    build_gcp_bindings_for_humans, build_gcp_service_accounts,
+)
+from identity_fixtures.generation.gcp_activity import build_gcp_activity  # noqa: E402
 
 DATA_DIR = REPO_ROOT / "src" / "identity_fixtures" / "data"
 
@@ -76,6 +82,45 @@ def main() -> None:
     print(f"  wrote {len(activity_df)} events -> {activity_path.relative_to(REPO_ROOT)}")
     print(f"  date range: {activity_df['event_time'].min()} .. {activity_df['event_time'].max()}")
     print(f"  distinct identities with activity: {activity_df['employee_id'].nunique()}")
+
+    print("Generating GCP IAM bindings, service accounts, and activity...")
+    human_bindings, human_gt_rows, shadow_ids, legit_broad_ids = build_gcp_bindings_for_humans(
+        employees, seed=args.seed
+    )
+    service_accounts, sa_bindings, sa_gt_rows = build_gcp_service_accounts(seed=args.seed)
+    gcp_events, key_last_used_by_sa_id = build_gcp_activity(
+        employees, shadow_ids, legit_broad_ids, service_accounts, sa_bindings, seed=args.seed
+    )
+    for sa in service_accounts:
+        if sa.sa_id in key_last_used_by_sa_id:
+            sa.key_last_used_date = key_last_used_by_sa_id[sa.sa_id]
+
+    all_bindings = human_bindings + sa_bindings
+    bindings_df = pd.DataFrame([dataclasses.asdict(b) for b in all_bindings])
+    bindings_path = DATA_DIR / "gcp_iam_bindings.csv"
+    bindings_df.to_csv(bindings_path, index=False)
+    print(f"  wrote {len(bindings_df)} rows -> {bindings_path.relative_to(REPO_ROOT)}")
+
+    sa_rows = []
+    for sa in service_accounts:
+        row = dataclasses.asdict(sa)
+        del row["case_type"], row["case_notes"]
+        sa_rows.append(row)
+    service_accounts_df = pd.DataFrame(sa_rows)
+    service_accounts_path = DATA_DIR / "gcp_service_accounts.csv"
+    service_accounts_df.to_csv(service_accounts_path, index=False)
+    print(f"  wrote {len(service_accounts_df)} rows -> {service_accounts_path.relative_to(REPO_ROOT)}")
+
+    gcp_ground_truth_df = pd.DataFrame(human_gt_rows + sa_gt_rows)
+    gcp_ground_truth_path = DATA_DIR / "gcp_ground_truth.csv"
+    gcp_ground_truth_df.to_csv(gcp_ground_truth_path, index=False)
+    print(f"  wrote {len(gcp_ground_truth_df)} rows -> {gcp_ground_truth_path.relative_to(REPO_ROOT)}")
+    print(f"  GCP case_type breakdown: {gcp_ground_truth_df['case_type'].value_counts().to_dict()}")
+
+    gcp_activity_df = pd.DataFrame(gcp_events)
+    gcp_activity_path = DATA_DIR / "gcp_activity.parquet"
+    gcp_activity_df.to_parquet(gcp_activity_path, index=False)
+    print(f"  wrote {len(gcp_activity_df)} GCP events -> {gcp_activity_path.relative_to(REPO_ROOT)}")
 
     print("Done.")
 

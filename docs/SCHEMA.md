@@ -112,3 +112,109 @@ shadow cases apart from sanctioned broad access.
 - No multi-department AWS access modeling (e.g. a Finance Analyst who also touches a shared Engineering bucket) -- each role's activity profile is single-department.
 - `identity_map.csv`'s staleness is binary (current or stale-since-N-days) rather than a real edit history.
 - Activity volume (~75k events / 242 active identities) is real, not toy, but could be scaled up further if a specific downstream model needs more density.
+
+## GCP-side files
+
+Added in a later session, deliberately different in kind from the AWS
+side: AWS's narrow policy names (`EngineeringS3ReadWrite`, etc.) are
+entirely fictional, with no real IAM statement content behind them
+anywhere. GCP predefined roles are real, public, Google-documented
+objects, so this fixture uses genuine role names (`roles/storage.
+objectViewer`, `roles/resourcemanager.organizationAdmin`, etc.) with real
+included permissions -- see `generation/gcp_roles.py`'s docstring for
+exactly which entries were live-fetched from Google's docs this session
+versus compiled from GCP's stable permission-naming convention.
+`roles/owner`/`roles/editor` (GCP's real basic/primitive roles) are
+represented with a wildcard token (`actions=("*",)`), the same convention
+ciem-engine already uses for AWS's `AdministratorAccess` -- their real
+permission lists are thousands of entries each, so enumerating them would
+be pointless.
+
+Four new files, following the existing "separate table, not one wide
+roster row" precedent `identity_map.csv` already set:
+
+### `gcp_iam_bindings.csv` (219 rows in v1)
+
+| Column | Type | Notes |
+|---|---|---|
+| `binding_id` | string | |
+| `principal_type` | enum | `user` (FK to `roster.employee_id`) \| `service_account` (FK to `gcp_service_accounts.sa_id`) |
+| `principal_ref` | string | the employee_id or sa_id |
+| `role` | string | a real GCP predefined role name, see `generation/gcp_roles.py` |
+| `hierarchy_level` | enum | `organization` \| `folder` \| `project` |
+| `hierarchy_id` | string | which org/folder/project node -- see `generation/gcp_hierarchy.py` for the static org tree this fixture uses |
+
+Real GCP IAM inherits permissions down the resource hierarchy (org ->
+folder -> project -> resource) -- a binding at a broader level
+unconditionally covers everything a narrower binding on the same
+principal grants. That's what makes a narrow project-level binding
+shadowable by a broader folder/org-level one, the GCP-native analog of
+the AWS side's group-shadowing case.
+
+### `gcp_service_accounts.csv` (12 rows in v1)
+
+| Column | Type | Notes |
+|---|---|---|
+| `sa_id` | string | real GCP service-account email format, `sa-<name>@<project_id>.iam.gserviceaccount.com` |
+| `display_name` | string | |
+| `project_id` | string | FK to a `generation/gcp_hierarchy.py` project |
+| `purpose` | string | short description of what the SA is for |
+| `status` | enum | `active` \| `disabled` |
+| `created_date` | date | |
+| `key_created_date` | date, nullable | null = uses workload identity federation, no long-lived key at all (secure, not a finding) |
+| `key_last_used_date` | date, nullable | null while `key_created_date` is set = a live key nobody has used (see `unused_service_account_key` below) |
+
+### `gcp_activity.parquet` (677 rows in v1)
+
+Deliberately scoped to **Admin-Activity-equivalent events only**, not a
+full data-plane log -- real GCP doesn't audit-log data-plane reads
+(object GETs, etc.) by default either, so a full CloudTrail-style GCP log
+would be modeling something most real GCP orgs don't even have turned
+on. Same 180-day window as `activity.parquet`.
+
+| Column | Type | Notes |
+|---|---|---|
+| `event_id` | string | |
+| `principal_ref` | string | employee_id or sa_id |
+| `principal_type` | enum | `user` \| `service_account` |
+| `event_time` | string (ISO 8601, UTC) | |
+| `method_name` | string | real Cloud Audit Log `protoPayload.methodName`-style string for humans (e.g. `google.iam.admin.v1.SetIamPolicy`), or a real GCP permission string for service accounts (their bound role's actual usage) |
+| `resource_type` | string | `iam_policy` \| `project` |
+| `resource_id` | string | the hierarchy_id or sa_id this event relates to |
+
+Two different populations for two different reasons: humans only ever
+emit genuine Admin-Activity IAM methods (the GCP analog of
+`activity.parquet`'s admin-tell actions); service accounts emit routine
+usage of their bound role's real permission, because "was this key ever
+used" is a usage question, not an IAM-admin-action one.
+
+### `gcp_ground_truth.csv` (199 rows in v1 -- covers only GCP-eligible principals, not every roster employee)
+
+| Column | Type | Notes |
+|---|---|---|
+| `principal_ref` | string | employee_id or sa_id |
+| `principal_type` | enum | `user` \| `service_account` |
+| `case_type` | enum | `clean` \| `gcp_shadowed_binding` \| `unused_service_account_key` |
+| `notes` | string | |
+
+Same "answer key, not an input feature" rule as `ground_truth.csv` --
+`load_gcp_ground_truth()`'s docstring says the same thing.
+
+### GCP case type reference (v1 counts)
+
+| `case_type` | count | what it tests |
+|---|---|---|
+| `clean` | 179 | baseline (includes a 5-person "legit broad access" sub-cohort holding a folder/org-level broad role, same non-negotiable as the AWS side's legit-admin cohort -- see `generation/gcp_roster.py`) |
+| `gcp_shadowed_binding` | 15 | resource-hierarchy-aware effective-permission computation (a narrow project-level binding shadowed by a broader folder/org-level one), not reading the project-level binding alone |
+| `unused_service_account_key` | 5 | NHI key-hygiene: a live key that exists but is never exercised in the activity window |
+
+### GCP case types deliberately not ported from the AWS side
+
+`naming_drift`, `stale_identity_map`, `orphaned_no_okta`, and
+`unmapped_live_user` are about HR/Okta/AWS-username reconciliation
+mismatches -- a different problem (identity reconciliation) than IAM
+entitlement modeling, and GCP principals don't have a separate "GCP
+username" to drift from the way Okta/AWS usernames do (the same Google
+identity is used end-to-end). Forcing a parallel GCP drift case would
+mean inventing a mismatch GCP doesn't actually have a real-world
+equivalent for, so this session didn't.

@@ -1,5 +1,115 @@
 # Build Log -- identity-fixtures
 
+## GCP-Side Data Added (2026-09-15)
+
+Mirrors the AWS roster/activity build's rigor for a GCP-native surface,
+but deliberately not a 1:1 port -- investigated first, reported findings,
+built only what genuinely translates.
+
+### Investigated before writing any generator code: is the AWS gap fixable on the GCP side?
+
+AWS's narrow policy names (`EngineeringS3ReadWrite`, etc.) are entirely
+fictional company-specific strings with zero mapping to real IAM actions
+anywhere -- confirmed while reading roster.py/activity.py this session:
+`NARROW_POLICIES_BY_ROLE` (invented names) and `ROLE_PROFILES` (real AWS
+action strings) were built independently and never linked. That gap is
+what caused `ciem-engine`'s effective-permissions/simulation/scoring
+sessions to hit a wall on narrow AWS grants three times running.
+
+GCP predefined roles are different: real, Google-documented, with real
+published permissions. Live-fetched Google's official docs before
+committing to this approach (not relying on training-data memory alone):
+confirmed real role names and real permission strings for all
+`roles/storage.*` roles (16 roles,
+https://docs.cloud.google.com/storage/docs/access-control/iam-roles),
+`roles/iam.serviceAccountUser`, and `roles/resourcemanager.
+organizationAdmin`/`folderAdmin`. `roles/compute.*`, `roles/logging.*`,
+`roles/bigquery.*`, `roles/iam.serviceAccountKeyAdmin`, and
+`roles/iam.securityAdmin` are real role names (confirmed by name/
+description) with permissions compiled from GCP's long-stable
+`<service>.<resource>.<verb>` naming convention rather than independently
+re-fetched permission-by-permission -- flagged as a lower provenance tier
+in `generation/gcp_roles.py`'s docstring, honestly, not presented as
+equally verified.
+
+Presented this finding plus two structural questions to the owner before
+generating anything: use real roles (yes, confirmed feasible and worth
+doing), and how to shape the data (new relational tables --
+`gcp_iam_bindings.csv`, `gcp_service_accounts.csv` -- rather than
+roster.csv columns, since a binding's hierarchy level is essential
+information a flat semicolon-joined column would lose, and service
+accounts don't fit Employee's HR-shaped row at all).
+
+### Case-type scope: 2 built, 4 explicitly not ported
+
+Built `gcp_shadowed_binding` (narrow project-level binding shadowed by a
+broader folder/org-level one via real GCP IAM hierarchy inheritance) and
+`unused_service_account_key` (a live key never exercised in the activity
+window) -- the two cases explicitly requested. Confirmed with the owner and
+deliberately did NOT port AWS's `naming_drift`/`stale_identity_map`/
+`orphaned_no_okta`/`unmapped_live_user` -- those are HR/Okta/AWS-username
+reconciliation problems, not IAM entitlement ones, and GCP principals
+don't have a separate "GCP username" to drift from the way Okta/AWS
+usernames do. Forcing a parallel GCP drift case would have meant
+inventing a mismatch GCP doesn't really have.
+
+### What's real now
+
+- `generation/gcp_roles.py` -- the role/permission catalog above, plus
+  `GCP_ADMIN_TELL_METHODS` (real Cloud Audit Log method names:
+  `SetIamPolicy`, `CreateServiceAccountKey`, etc.), the GCP analog of
+  activity.py's `_ADMIN_TELL_ACTIONS`.
+- `generation/gcp_hierarchy.py` -- a small static org -> 3 folders -> 5
+  projects tree, real GCP ID shapes (numeric org/folder IDs,
+  lowercase-hyphenated project IDs), entirely fictional numbers.
+- `generation/gcp_roster.py` -- narrow project-level bindings for 187
+  GCP-eligible human identities (a role-title subset overlapping but not
+  identical to `AWS_ELIGIBLE_ROLES`, reflecting realistic multi-cloud
+  overlap), 15 `gcp_shadowed_binding` cases, a 5-person "legit broad
+  access" cohort (same non-new-case-type trick as `apply_legit_admin_cohort`
+  -- stays `case_type="clean"`), and 12 synthetic service accounts (2
+  keyless via workload identity federation, 5 with an unused key, 5
+  clean-and-used).
+- `generation/gcp_activity.py` -- Admin-Activity-equivalent events only,
+  not a full data-plane log (real GCP doesn't audit-log data-plane reads
+  by default either, so a full CloudTrail-style GCP log would model
+  something most real orgs don't have turned on). Humans emit real IAM
+  admin-tell methods (legit-broad cohort sparingly, shadow cohort never
+  -- asserted in the generator itself, not just tested after the fact);
+  service accounts emit routine usage of their bound role's real
+  permission, since "was this key used" is a usage question, not an
+  IAM-admin-action one.
+- 4 new packaged files: `gcp_iam_bindings.csv` (219 rows),
+  `gcp_service_accounts.csv` (12 rows), `gcp_ground_truth.csv` (199 rows:
+  179 clean, 15 `gcp_shadowed_binding`, 5 `unused_service_account_key`),
+  `gcp_activity.parquet` (677 rows). New loaders
+  (`load_gcp_iam_bindings`, `load_gcp_service_accounts`,
+  `load_gcp_activity`, `load_gcp_ground_truth`) exported from the
+  top-level package, same as the AWS-side loaders.
+- `tests/test_gcp_data_integrity.py` -- 15 new tests: role/hierarchy
+  referential integrity, shadowed-binding cases have both a narrow and a
+  broad binding with the broad one genuinely broad, shadow identities
+  never leak admin-tell activity, unused-key accounts have a key but zero
+  activity (and are distinct from genuinely keyless accounts), clean
+  keyed accounts show real usage. Full suite: `pytest tests/ -q` ->
+  `26 passed` (11 existing + 15 new).
+- Verified the same way the original AWS-side install was verified: a
+  fresh venv, `pip install <path>` (a real, non-editable install, not a
+  source checkout), then called all 8 loaders including the new GCP ones
+  -- confirmed the new CSV/Parquet files ship correctly as package data,
+  not just present in the source tree.
+
+### Not done, flagged for a future session
+
+No policy-catalog equivalent exists for AWS's narrow grants -- this
+session fixed the *GCP* side of the gap ciem-engine hit three times, not
+the AWS side (that would require either identity-fixtures inventing real
+AWS managed-policy content, which would be fabrication the same way an
+invented catalog would have been, or a live-AWS ingestion source
+replacing this fixture for that specific need). Wiring `ciem-engine`
+itself to consume this GCP data is explicitly out of scope for this
+session and untouched.
+
 ## v0.1 Scaffold (2026-09-06)
 
 Initial scaffold: package structure, roster generator, activity generator,
