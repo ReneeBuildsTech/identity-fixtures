@@ -5,8 +5,8 @@ plus a small fleet of synthetic GCP service accounts (a resource type
 with no AWS-side analog in this fixture -- no department/manager/hire_date,
 so it doesn't fit Employee's shape at all).
 
-Two GCP-native planted cases this session, chosen deliberately over
-forcing every AWS case type onto GCP (naming_drift/stale_identity_map/
+Three GCP-native planted cases, chosen deliberately over forcing every
+AWS case type onto GCP (naming_drift/stale_identity_map/
 orphaned_no_okta/unmapped_live_user are about HR/Okta/AWS-username
 reconciliation, a different problem than IAM entitlement, and GCP
 principals don't have a separate "GCP username" to drift from the way
@@ -20,6 +20,22 @@ Okta/AWS usernames do):
    direct GCP-native analog of the AWS side's group-shadowing case.
 2. `unused_service_account_key` -- a service account key that exists but
    is never exercised in the activity window at all.
+3. `orphaned_service_account` -- a service account that exists in
+   gcp_service_accounts.csv but holds zero rows in gcp_iam_bindings.csv
+   at all: a real-world shape (a leftover/decommissioned/never-granted
+   account) that neither of the two case types above actually models --
+   `unused_service_account_key` is about a live, bound key nobody
+   exercises, a fundamentally different problem from never having been
+   granted any access in the first place. Deliberately scoped to
+   bindings only, not a stale-mapping variant: GCP has no
+   identity_map.csv-equivalent linking a service account to an owner or
+   a "last verified" record the way the AWS side's stale_identity_map
+   case needs, and inventing one from scratch here wouldn't be grounded
+   in anything this fixture already has. See docs/SCHEMA.md for the
+   full rationale (this gap is why `identity-fixtures`' identity bridge
+   had to alias MIG's real `orphan-svc` to an *approximate*
+   `unused_service_account_key` match -- no planted case modeled its
+   real shape until now).
 
 A small "legit broad access" cohort (same trick as roster.py's
 apply_legit_admin_cohort -- stays case_type "clean", not a new category)
@@ -200,6 +216,19 @@ SERVICE_ACCOUNT_DEFS = [
     ("finance-adhoc-export", "finance-reporting-7b1e4", "Finance Ad-hoc Export", "One-time export requested for an audit, never cleaned up"),
     ("workload-identity-eng", "eng-prod-5f2a1", "Workload Identity Federated Service", "Uses workload identity federation, no long-lived key"),
     ("workload-identity-finance", "finance-reporting-7b1e4", "Workload Identity Federated Service", "Uses workload identity federation, no long-lived key"),
+    # orphaned_service_account cases (session: GCP orphaned-SA case type)
+    # -- these 8 are NEW, additive service accounts; none of the 12
+    # above are touched or reclassified. Each gets zero rows in
+    # gcp_iam_bindings.csv -- see build_gcp_service_accounts()'s
+    # binding-skip logic below.
+    ("old-migration-runner", "eng-staging-9c3d2", "Old Migration Runner", "One-off SA created for a 2024 staging migration; its binding was revoked after cutover but the account itself was never deleted"),
+    ("decommissioned-etl", "finance-reporting-7b1e4", "Decommissioned ETL Job", "Replaced by data-etl in 2025; its project-level binding was revoked during the cutover, account left in place"),
+    ("poc-ml-pipeline", "eng-prod-5f2a1", "ML Pipeline Proof of Concept", "Created for a machine-learning proof of concept that was shelved before launch; never granted a role"),
+    ("former-vendor-integration", "shared-security-4a6c1", "Former Vendor Integration", "Provisioned for a third-party security vendor integration that was cancelled before go-live; never granted a role"),
+    ("abandoned-log-forwarder", "shared-logging-2d9f8", "Abandoned Log Forwarder", "A second log-forwarding SA created during an infra migration, superseded by monitoring-collector before it was ever bound to a role"),
+    ("test-automation-old", "eng-staging-9c3d2", "Old Test Automation Runner", "Predecessor to qa-test-runner; its project-level binding was removed during a permissions cleanup and never re-granted"),
+    ("deprecated-billing-export", "finance-reporting-7b1e4", "Deprecated Billing Export", "Created for a billing-export project cancelled after a scoping review; never granted a role"),
+    ("unused-devops-tooling", "eng-prod-5f2a1", "Unused DevOps Tooling", "Provisioned ahead of a DevOps tooling rollout that was deprioritized; account exists, binding was never created"),
 ]
 
 # service accounts whose key is planted as unused (case_type applied below)
@@ -210,6 +239,19 @@ UNUSED_KEY_SA_NAMES = {
 # service accounts using workload identity federation -- no key at all,
 # genuinely secure, not a finding (distinct from "key exists but unused").
 KEYLESS_SA_NAMES = {"workload-identity-eng", "workload-identity-finance"}
+# service accounts planted with zero live IAM bindings -- see this
+# module's own docstring on why this is a genuinely distinct case type
+# from unused_service_account_key, not a variant of it. Also keyless:
+# an account nobody bound to any role also very plausibly never had a
+# key minted for it either, and keeping these keyless guarantees they
+# can never be mistaken for an unused_service_account_key candidate at
+# the data level (not just at the ground-truth-label level) -- a real
+# key-usage detector would never even consider them.
+ORPHANED_SA_NAMES = {
+    "old-migration-runner", "decommissioned-etl", "poc-ml-pipeline",
+    "former-vendor-integration", "abandoned-log-forwarder",
+    "test-automation-old", "deprecated-billing-export", "unused-devops-tooling",
+}
 
 
 def build_gcp_service_accounts(seed: int) -> tuple[list[ServiceAccount], list[GcpBinding], list[dict]]:
@@ -241,6 +283,11 @@ def build_gcp_service_accounts(seed: int) -> tuple[list[ServiceAccount], list[Gc
                 f"Key created {key_created_date.isoformat()} but never exercised in the "
                 f"activity window -- a live credential nobody is using."
             )
+        elif name_slug in ORPHANED_SA_NAMES:
+            key_created_date = None
+            key_last_used_date = None
+            case_type = "orphaned_service_account"
+            notes = f"Exists with zero live IAM bindings -- {purpose.lower()}."
         else:
             key_created_date = created_date + timedelta(days=rng.randint(1, 10))
             key_last_used_date = None  # filled in once activity is generated
@@ -261,20 +308,26 @@ def build_gcp_service_accounts(seed: int) -> tuple[list[ServiceAccount], list[Gc
         )
         service_accounts.append(sa)
 
-        role = "roles/storage.objectAdmin" if "backup" in name_slug or "cicd" in name_slug or "infra" in name_slug else (
-            "roles/bigquery.dataViewer" if "finance" in project_id or "etl" in name_slug or "export" in name_slug else
-            "roles/logging.viewer" if "logging" in project_id or "monitoring" in name_slug or "security" in name_slug else
-            "roles/storage.objectViewer"
-        )
-        assert role in GCP_ROLE_CATALOG, f"{role!r} missing from GCP_ROLE_CATALOG"
-        bindings.append(GcpBinding(
-            binding_id=next_binding_id(),
-            principal_type="service_account",
-            principal_ref=sa_id,
-            role=role,
-            hierarchy_level="project",
-            hierarchy_id=project_id,
-        ))
+        # orphaned_service_account is defined BY having zero live
+        # bindings -- the one deliberate skip of this loop's normal
+        # "every SA gets a project-level binding" behavior. Everything
+        # else (including unused_service_account_key SAs, which do
+        # have a real, bound, simply-unexercised key) still gets one.
+        if name_slug not in ORPHANED_SA_NAMES:
+            role = "roles/storage.objectAdmin" if "backup" in name_slug or "cicd" in name_slug or "infra" in name_slug else (
+                "roles/bigquery.dataViewer" if "finance" in project_id or "etl" in name_slug or "export" in name_slug else
+                "roles/logging.viewer" if "logging" in project_id or "monitoring" in name_slug or "security" in name_slug else
+                "roles/storage.objectViewer"
+            )
+            assert role in GCP_ROLE_CATALOG, f"{role!r} missing from GCP_ROLE_CATALOG"
+            bindings.append(GcpBinding(
+                binding_id=next_binding_id(),
+                principal_type="service_account",
+                principal_ref=sa_id,
+                role=role,
+                hierarchy_level="project",
+                hierarchy_id=project_id,
+            ))
 
         ground_truth_rows.append({
             "principal_ref": sa_id,

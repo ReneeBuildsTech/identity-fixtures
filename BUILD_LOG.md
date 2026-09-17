@@ -1,5 +1,150 @@
 # Build Log -- identity-fixtures
 
+## GCP `orphaned_service_account` Case Type (2026-09-17)
+
+Closes a real backlog gap the identity-bridge session found and
+documented: no GCP case type modeled an ownerless/untracked service
+account, which is why MIG's real `orphan-svc` had to alias to an
+*approximate* `unused_service_account_key` match instead of an exact
+one -- no planted case matched its real shape (a bare service-account
+identity with zero human/IdP linkage of any kind).
+
+### Investigated before building anything
+
+- Read `gcp_service_accounts.csv`, `gcp_iam_bindings.csv`, and
+  `gcp_ground_truth.csv` directly: confirmed the exact current schema
+  (`sa_id, display_name, project_id, purpose, status, created_date,
+  key_created_date, key_last_used_date`; `binding_id, principal_type,
+  principal_ref, role, hierarchy_level, hierarchy_id`; `principal_ref,
+  principal_type, case_type, notes`) before adding anything.
+- Confirmed the existing two case types' real scale directly from the
+  data rather than from docs prose: 15 `gcp_shadowed_binding`
+  (`user`-only), 5 `unused_service_account_key` (`service_account`-only)
+  -- sized this new case type comparably (8), not a single lonely
+  example.
+- **Confirmed, not assumed, that none of the 12 existing SAs already
+  have zero bindings**: joined `gcp_service_accounts.csv` against
+  `gcp_iam_bindings.csv` directly -- all 12 have at least one real
+  binding today. Nothing needed reclassifying, and no separate
+  "existing SA already orphaned" finding needed surfacing.
+- Read `generation/gcp_roster.py` and `generation/gcp_activity.py`
+  fully before writing anything, to match established generation
+  convention rather than build ad hoc. Found a real, necessary
+  consequence of the design during this read: `gcp_activity.py`'s
+  `_service_account_role()` does `next(b.role for b in sa_bindings if
+  b.principal_ref == sa_id)` -- a bare `next()` with no default,
+  meaning it would raise `StopIteration` for any SA with zero bindings
+  that wasn't already excluded from the activity-generation loop. This
+  wasn't in the original task framing; found by reading the real
+  generator code, not assumed safe.
+
+### Design decision: bindings-based only, no mapping-table variant
+
+GCP has no `identity_map.csv`-equivalent linking a service account to
+an owner or a last-verified record -- the AWS side's
+`stale_identity_map` case needs exactly that kind of real
+reconciliation table to model staleness against. Inventing one from
+scratch here, just to build a parallel "stale GCP mapping" case, would
+not be grounded in anything this fixture already has -- the same
+reasoning that already kept `naming_drift`/`orphaned_no_okta`/
+`unmapped_live_user` off the GCP side. Scoped `orphaned_service_account`
+to the version actually buildable against real, existing data: zero
+rows in `gcp_iam_bindings.csv` for that SA, nothing else.
+
+### Built
+
+- 8 new service-account definitions in `generation/gcp_roster.py`'s
+  `SERVICE_ACCOUNT_DEFS` (additive -- none of the original 12 touched
+  or reclassified), each with a real, distinct backstory explaining why
+  it has no binding (revoked after cutover, never granted, superseded,
+  cancelled before go-live), not boilerplate repeated across rows.
+- `ORPHANED_SA_NAMES`, mirroring the existing `UNUSED_KEY_SA_NAMES`/
+  `KEYLESS_SA_NAMES` set-membership pattern. `build_gcp_service_accounts()`
+  gained a new branch: `case_type = "orphaned_service_account"`, keyless
+  (`key_created_date`/`key_last_used_date` both null -- deliberately,
+  so these can never be mistaken for `unused_service_account_key`
+  candidates even at the raw-data level, not just the ground-truth
+  label), and the one deliberate skip of this function's normal
+  "every SA gets a project-level binding" behavior -- no
+  `bindings.append()` call for these.
+- `generation/gcp_activity.py`: extended the existing
+  `if sa.case_type == "unused_service_account_key": continue` skip to
+  also skip `"orphaned_service_account"` -- fixes the real
+  `StopIteration` risk found during investigation. Zero live bindings
+  means zero real permission to exercise, so there's no role to look
+  up and nothing real to generate activity for.
+- Regenerated all packaged data via `scripts/regenerate_data.py`
+  (same seed). **Diffed every AWS-side file against its pre-regeneration
+  copy and confirmed byte-identical** (`roster.csv`, `identity_map.csv`,
+  `ground_truth.csv`) -- the GCP generators use independent
+  `random.Random(seed+N)` streams, so this change couldn't have shifted
+  AWS-side output, confirmed rather than assumed. `gcp_iam_bindings.csv`
+  is also byte-identical to before (219 rows, unchanged) -- empirical
+  confirmation the 8 new SAs contribute exactly zero binding rows, not
+  just a claim from reading the code. `gcp_service_accounts.csv` and
+  `gcp_ground_truth.csv` diffs are purely additive (8 new rows appended
+  each, nothing else changed).
+- `docs/SCHEMA.md`: documents the new case type -- what it represents,
+  the exact detection condition (zero rows in `gcp_iam_bindings.csv`,
+  not anything in `gcp_service_accounts.csv` alone), why it's
+  bindings-based only, and the connection back to `orphan-svc`'s
+  approximate bridge alias. Row counts updated (20 SAs, 207 GCP ground
+  truth rows). The prior "known gap, backlog" note is replaced with a
+  pointer to this section now that it's closed.
+- `identity_fixtures.load_gcp_ground_truth()`/`load_gcp_service_accounts()`
+  already expose the new rows with no code changes needed -- they load
+  the whole CSV, so the new case type and SAs are visible through the
+  existing public API automatically.
+
+### Tests
+
+`tests/test_gcp_data_integrity.py`: `EXPECTED_GCP_CASE_TYPES` extended;
+`test_keyless_service_accounts_are_distinct_from_unused_key_accounts`
+updated (keyless SAs now split into two real, distinct populations --
+`clean` workload-identity and `orphaned_service_account` -- both
+correctly kept apart from `unused_service_account_key`, not just one).
+New: confirms none of the 12 pre-existing SAs were reclassified (and
+the reverse -- their own case_types are exactly `{clean,
+unused_service_account_key}`, unchanged); count is in the same 5-15
+range as the existing case types; every `orphaned_service_account`
+identity has zero real bindings; the detection condition (zero
+bindings) matches the ground-truth label exactly, not a superset or
+subset.
+
+**Non-overlap, checked against the real underlying conditions, not
+just `gcp_ground_truth.csv`'s own one-row-per-principal structure**
+(which would pass trivially regardless of whether the conditions
+actually overlap): a shared `_orphaned_service_account_condition()`/
+`_unused_key_condition()` pair of check functions, asserted to have
+zero overlap against the real data, **and proven to actually catch a
+real collision, not just assumed to work**: a test constructs one
+deliberate, synthetic SA satisfying both conditions at once (zero
+bindings and an unused key) and confirms the identical check function
+flags it. Verified live, the same standard used throughout this
+portfolio: temporarily broke the check function (`return set()`),
+confirmed both the collision test and the ground-truth-match test
+genuinely failed with the real function broken, then restored it
+(`diff` against a backup confirmed byte-identical) before re-running
+clean. Also added a simpler structural check (`test_no_service_account_has_more_than_one_ground_truth_row`)
+for the literal "one CSV row per SA" reading of non-overlap.
+
+`tests/test_identity_bridge.py`'s
+`test_gcp_ground_truth_has_no_orphaned_service_account_case_type` --
+this test used to confirm the case type's *absence* (the very gap this
+session closes). Updated to confirm the new state empirically rather
+than leave a now-false assertion in place, renamed to say so plainly.
+
+### Real test results
+
+`python -m pytest tests/ -q` -> **45 passed** (38 prior + 7 new), zero
+regressions.
+
+### Not touched
+
+`bridge/identity_bridge.json`/`BRIDGE005` -- revisiting `orphan-svc`'s
+alias against this new, better-fitting case type is a separate, future
+decision, not made here.
+
 ## Identity-Bridge Packaging Correction (2026-09-17)
 
 A real gap in the original bridge-building session that was missed,

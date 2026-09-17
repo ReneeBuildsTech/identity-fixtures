@@ -98,6 +98,14 @@ def build_gcp_activity_for_service_accounts(
     for sa in service_accounts:
         if sa.case_type == "unused_service_account_key":
             continue  # deliberately zero activity -- that's the finding
+        if sa.case_type == "orphaned_service_account":
+            # Zero live bindings means zero real permission to exercise
+            # -- there is nothing this account is authorized to do, so
+            # there's no role to look up and no real activity to
+            # generate. Distinct reason from unused_service_account_key
+            # above (a real, bound, simply-unexercised key) but the
+            # same "deliberately zero activity" outcome.
+            continue
 
         role = _service_account_role(sa.sa_id, sa_bindings)
         permissions = GCP_ROLE_CATALOG[role]

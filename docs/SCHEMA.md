@@ -151,7 +151,7 @@ principal grants. That's what makes a narrow project-level binding
 shadowable by a broader folder/org-level one, the GCP-native analog of
 the AWS side's group-shadowing case.
 
-### `gcp_service_accounts.csv` (12 rows in v1)
+### `gcp_service_accounts.csv` (20 rows -- 12 original + 8 `orphaned_service_account` instances)
 
 | Column | Type | Notes |
 |---|---|---|
@@ -161,8 +161,10 @@ the AWS side's group-shadowing case.
 | `purpose` | string | short description of what the SA is for |
 | `status` | enum | `active` \| `disabled` |
 | `created_date` | date | |
-| `key_created_date` | date, nullable | null = uses workload identity federation, no long-lived key at all (secure, not a finding) |
+| `key_created_date` | date, nullable | null = uses workload identity federation (secure, not a finding) **or** the SA is an `orphaned_service_account` instance (never had a reason to get a key -- see below); both are keyless for different real reasons |
 | `key_last_used_date` | date, nullable | null while `key_created_date` is set = a live key nobody has used (see `unused_service_account_key` below) |
+
+**`key_created_date` being null is not on its own a reliable signal for which case type applies** -- both `clean` (workload-identity federation) and `orphaned_service_account` SAs are keyless. The real, defining signal for `orphaned_service_account` is in `gcp_iam_bindings.csv` (below), not this file.
 
 ### `gcp_activity.parquet` (677 rows in v1)
 
@@ -188,13 +190,13 @@ emit genuine Admin-Activity IAM methods (the GCP analog of
 usage of their bound role's real permission, because "was this key ever
 used" is a usage question, not an IAM-admin-action one.
 
-### `gcp_ground_truth.csv` (199 rows in v1 -- covers only GCP-eligible principals, not every roster employee)
+### `gcp_ground_truth.csv` (207 rows -- covers only GCP-eligible principals, not every roster employee)
 
 | Column | Type | Notes |
 |---|---|---|
 | `principal_ref` | string | employee_id or sa_id |
 | `principal_type` | enum | `user` \| `service_account` |
-| `case_type` | enum | `clean` \| `gcp_shadowed_binding` \| `unused_service_account_key` |
+| `case_type` | enum | `clean` \| `gcp_shadowed_binding` \| `unused_service_account_key` \| `orphaned_service_account` |
 | `notes` | string | |
 
 Same "answer key, not an input feature" rule as `ground_truth.csv` --
@@ -207,6 +209,49 @@ Same "answer key, not an input feature" rule as `ground_truth.csv` --
 | `clean` | 179 | baseline (includes a 5-person "legit broad access" sub-cohort holding a folder/org-level broad role, same non-negotiable as the AWS side's legit-admin cohort -- see `generation/gcp_roster.py`) |
 | `gcp_shadowed_binding` | 15 | resource-hierarchy-aware effective-permission computation (a narrow project-level binding shadowed by a broader folder/org-level one), not reading the project-level binding alone |
 | `unused_service_account_key` | 5 | NHI key-hygiene: a live key that exists but is never exercised in the activity window |
+| `orphaned_service_account` | 8 | NHI governance: a service account that exists with **zero live IAM bindings at all** -- a real leftover/decommissioned/never-granted account, not a usage question |
+
+### `orphaned_service_account` -- what it represents, and how it's detected
+
+Represents a real-world shape `unused_service_account_key` doesn't
+model: an SA that was never granted access in the first place (or had
+its one binding revoked and was never deleted), as opposed to a bound,
+live key nobody happens to exercise. Genuinely distinct problem, not a
+variant -- an `unused_service_account_key` SA has real, exercisable
+access sitting unused; an `orphaned_service_account` SA has no access
+to exercise at all.
+
+**The detection signal is structural, in `gcp_iam_bindings.csv`, not in
+`gcp_service_accounts.csv`**: an `orphaned_service_account` SA has **zero
+rows** with `principal_ref` equal to its `sa_id` in
+`gcp_iam_bindings.csv`. That is the one and only condition that defines
+this case type -- checking it requires `gcp_iam_bindings.csv`, not
+`gcp_service_accounts.csv` alone. These SAs are also planted keyless
+(`key_created_date` null, same as the workload-identity `clean` SAs) --
+deliberately, so they can never be mistaken for an
+`unused_service_account_key` candidate even at the raw-data level, not
+just in the ground-truth label (a real key-usage check would never even
+consider a keyless SA in the first place).
+
+**Deliberately bindings-based only, not a stale-mapping variant.** The
+AWS side's `stale_identity_map` case needs `identity_map.csv` -- a real
+reconciliation table recording what a mapping *used* to say versus what
+it says now. GCP has no equivalent table linking a service account to
+an owner or a last-verified record; inventing one from scratch just to
+build a parallel "stale GCP mapping" case wouldn't be grounded in
+anything this fixture already has, the same reasoning that kept
+`naming_drift`/`orphaned_no_okta`/`unmapped_live_user` off the GCP side
+below. Scoped to the version that's actually buildable against real,
+existing data: bindings, not a mapping table that doesn't exist.
+
+**This is why `identity-fixtures`' real identity bridge
+(`identity_bridge.json`) had to alias MIG's real `orphan-svc` to an
+*approximate* `unused_service_account_key` match** -- no planted case
+modeled `orphan-svc`'s real shape (a bare service-account identity with
+zero human/IdP linkage of any kind) until this case type existed.
+Revisiting that alias against the new, better-fitting case type is a
+separate, future decision -- not made here (this session doesn't touch
+`bridge/identity_bridge.json` or `BRIDGE005`).
 
 ### GCP case types deliberately not ported from the AWS side
 
@@ -219,14 +264,10 @@ identity is used end-to-end). Forcing a parallel GCP drift case would
 mean inventing a mismatch GCP doesn't actually have a real-world
 equivalent for, so this session didn't.
 
-**Known gap, backlog, not built**: no GCP case type models an
-ownerless/untracked/orphaned service account -- confirmed empirically
-(`gcp_ground_truth.csv`'s real `case_type` values are exactly `clean`,
-`gcp_shadowed_binding`, `unused_service_account_key`), not assumed.
-`unused_service_account_key` tests a different real question ("is this
-live key ever exercised") than "does anyone still administer this SA
-at all." See `BUILD_LOG.md`'s identity-bridge session for the real
-finding that surfaced this.
+This backlog gap (no case type modeling an ownerless/untracked service
+account) is closed as of the `orphaned_service_account` case type
+documented above -- see `BUILD_LOG.md` for both the original finding
+(identity-bridge session) and the build that closed it.
 
 ## `identity_bridge.json` -- a declared alias mechanism, not a discovered identity match
 

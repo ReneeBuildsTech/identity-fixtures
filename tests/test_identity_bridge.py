@@ -254,12 +254,17 @@ def test_nhi_registry_claude_code_entry_references_real_zero_trust_mcp_path_not_
     assert "drive_read_file" not in json.dumps(bridge)
 
 
-def test_gcp_ground_truth_has_no_orphaned_service_account_case_type():
-    # Empirically confirms the backlog gap this session documents,
-    # rather than trusting docs/SCHEMA.md's prose alone.
+def test_gcp_ground_truth_now_has_the_orphaned_service_account_case_type():
+    # This test used to confirm the OPPOSITE -- that no GCP case type
+    # modeled an ownerless/untracked service account (the backlog gap
+    # a prior session flagged, which is exactly why orphan-svc's
+    # identity-bridge alias had to be approximate). That gap is closed
+    # now (see BUILD_LOG.md) -- updated to confirm the new state
+    # empirically rather than leave a now-false assertion in place.
     from identity_fixtures import load_gcp_ground_truth
 
     case_types = set(load_gcp_ground_truth()["case_type"])
-    assert case_types == {"clean", "gcp_shadowed_binding", "unused_service_account_key"}
-    assert "orphaned_service_account" not in case_types
-    assert "unmapped_service_account" not in case_types
+    assert case_types == {
+        "clean", "gcp_shadowed_binding", "unused_service_account_key", "orphaned_service_account",
+    }
+    assert "unmapped_service_account" not in case_types  # confirms the exact name landed on, not a near-miss
