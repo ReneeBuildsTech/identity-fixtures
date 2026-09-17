@@ -40,8 +40,8 @@
     {
       "bridge_id": "BRIDGE005",
       "mig_identity": "orphan-svc",
-      "fixture_identity": null,
-      "nhi_identity": "sa-finance-adhoc-export@finance-reporting-7b1e4.iam.gserviceaccount.com",
+      "fixture_identity": "sa-finance-adhoc-export@finance-reporting-7b1e4.iam.gserviceaccount.com",
+      "nhi_identity": null,
       "identity_class": "service_account",
       "match_quality": "approximate",
       "rationale": "MIG's real identity_map.json shows orphan-svc as GCP-only (gcp_identity='user@example.com', null okta_username, null aws_iam_user) -- a bare service-account identity with zero human/IdP linkage of any kind. identity-fixtures' GCP ground truth has no case type modeling an ownerless/untracked service account at all (confirmed empirically: gcp_ground_truth.csv's only non-clean case types are gcp_shadowed_binding and unused_service_account_key -- see this repo's BUILD_LOG.md backlog note). Among the 5 real unused_service_account_key SAs, sa-finance-adhoc-export is the closest available option, not a perfect match: its own purpose field explicitly states 'One-time export requested for an audit, never cleaned up' -- the strongest textual signal of lost ownership/abandonment among the five candidates (the other four describe SAs with an ongoing, currently-relevant purpose despite an unused key). This is the closest available real SA to alias orphan-svc to, not evidence that GCP fixture data models orphan-svc's actual defining trait (total absence of any human/IdP linkage) -- no fixture case type captures that dimension at all, which is exactly the backlog gap this session documents separately."

@@ -1,5 +1,77 @@
 # Build Log -- identity-fixtures
 
+## BRIDGE005 Field-Placement Correction (2026-09-17)
+
+A real bug in the row this same session's own tests never could have
+caught, found by a targeted follow-up check, not by the original
+build's own verification.
+
+### What was wrong
+
+`BRIDGE005` (`orphan-svc`) put its GCP service-account alias
+(`sa-finance-adhoc-export@finance-reporting-7b1e4.iam.gserviceaccount.com`)
+under `nhi_identity` instead of `fixture_identity`. Checked
+`docs/SCHEMA.md` and this file directly for any documented reason the
+split might have been intentional (real-vs-synthetic rather than
+human-vs-non-human) -- found none. `docs/SCHEMA.md` explicitly
+documents `nhi_identity` as "a real `gcp_service_accounts.csv`
+`sa_id`" -- this repo's own synthetic fixture data, not a real
+external NHI like `claude-code` -- meaning the row didn't even match
+what was written down about it. Genuine misplacement, not a deliberate
+choice that was simply never recorded.
+
+**Worth stating plainly, not glossed over**: `tests/test_identity_bridge.py`'s
+own `validate_bridge()` checked `nhi_identity` against
+`fixture_sa_ids` -- the exact same (wrong) field the row itself used.
+The validator was internally consistent with the bug, not independent
+of it, so the original session's test suite passing was never real
+evidence the field placement was correct. A referential-integrity
+check that validates the wrong column will pass cleanly no matter
+which column holds the right value -- this is worth remembering
+generally, not just about this one row.
+
+### Fixed
+
+- `bridge/identity_bridge.json`: moved the SA value from
+  `nhi_identity` to `fixture_identity` on `BRIDGE005`; `nhi_identity`
+  set back to `null`. `identity_class`, `match_quality`, and
+  `rationale` untouched -- confirmed via `git diff`, exactly two lines
+  changed, nothing else. `BRIDGE001`-`BRIDGE004` unaffected (they
+  already used `fixture_identity` correctly).
+- `tests/test_identity_bridge.py`'s `validate_bridge()`:
+  `fixture_identity` now validates against `fixture_employee_ids` OR
+  `fixture_sa_ids` (both are real, synthetic-fixture identities that
+  can legitimately appear there -- the split from `nhi_identity` is
+  human-vs-synthetic-fixture vs. real-external-NHI, not
+  employee-vs-service-account). `nhi_identity`'s real validation
+  target stays genuinely undefined -- deliberately not inventing a
+  check against a source that doesn't exist yet; if populated, only
+  asserted to be a well-formed non-empty string, with a comment noting
+  it's reserved for a real external NHI (e.g. `claude-code`) should a
+  future row ever need one outside the separate `nhi_registry` section.
+- Replaced the now-obsolete "nonexistent `nhi_identity` fails" test
+  (its premise no longer holds under the widened contract) with: a
+  same-standard "prove it fails" test for the widened OR-check
+  specifically (a `fixture_identity` that's neither a real employee_id
+  nor a real sa_id), a test confirming `fixture_identity` correctly
+  accepts a real GCP SA id using `BRIDGE005` as the live example, and a
+  test confirming `nhi_identity` is `null` on every current row.
+
+### Proven live, both directions, matching this whole portfolio's standard
+
+Confirmed the original "prove it fails on a bad fixture_identity"
+guarantee wasn't weakened by the widening: the real committed file was
+temporarily edited to put a nonexistent SA-shaped string in
+`BRIDGE005.fixture_identity`, confirmed `test_real_bridge_file_is_valid`
+genuinely failed with a specific error naming the bad value, then
+reverted (`diff` against a backup confirmed byte-identical
+restoration) before the suite was re-run clean.
+
+### Real test results
+
+`pytest tests/ -q` -> **38 passed** (36 prior - 1 obsolete test
+replaced + 3 new), zero regressions.
+
 ## Identity Bridge Table + claude-code NHI Entry (2026-09-17)
 
 Adds `bridge/identity_bridge.json` -- a **declared** identity-alias

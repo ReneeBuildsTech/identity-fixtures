@@ -68,15 +68,30 @@ def validate_bridge(bridge: dict, mig_ids: set[str], fixture_employee_ids: set[s
         seen_mig_ids.add(row["mig_identity"])
 
         if row.get("fixture_identity") is not None:
-            assert row["fixture_identity"] in fixture_employee_ids, (
+            # fixture_identity holds this repo's own synthetic roster
+            # entries -- either an AWS-side human (roster.csv
+            # employee_id) or a GCP-side service account
+            # (gcp_service_accounts.csv sa_id). Both are real,
+            # synthetic-fixture identities; the split from nhi_identity
+            # below is human-vs-synthetic-fixture vs. real-external-NHI,
+            # not employee-vs-service-account (see BUILD_LOG.md's
+            # BRIDGE005 field-placement correction).
+            assert row["fixture_identity"] in fixture_employee_ids or row["fixture_identity"] in fixture_sa_ids, (
                 f"{row['bridge_id']}: fixture_identity {row['fixture_identity']!r} is not a real "
-                f"employee_id in identity-fixtures' roster"
+                f"employee_id in identity-fixtures' roster or a real sa_id in gcp_service_accounts"
             )
 
+        # nhi_identity is reserved for a real, external, non-fixture NHI
+        # identity (e.g. claude-code, if a future row ever needs a
+        # second bridge-table field for that beyond the separate
+        # nhi_registry section) -- currently null on every row, so
+        # there is nothing real to validate it against yet. Deliberately
+        # not inventing a check against a source that doesn't exist:
+        # only assert it's well-formed (a string) if it's ever populated.
         if row.get("nhi_identity") is not None:
-            assert row["nhi_identity"] in fixture_sa_ids, (
-                f"{row['bridge_id']}: nhi_identity {row['nhi_identity']!r} is not a real sa_id "
-                f"in identity-fixtures' gcp_service_accounts"
+            assert isinstance(row["nhi_identity"], str) and row["nhi_identity"], (
+                f"{row['bridge_id']}: nhi_identity, if populated, must be a non-empty string -- "
+                f"no real source to validate its content against yet"
             )
 
         assert row.get("fixture_identity") or row.get("nhi_identity"), (
@@ -145,16 +160,52 @@ def test_validator_genuinely_fails_on_a_bridge_row_with_a_nonexistent_fixture_id
         validate_bridge(corrupted, mig_ids, fixture_employee_ids, fixture_sa_ids)
 
 
-def test_validator_genuinely_fails_on_a_bridge_row_with_a_nonexistent_nhi_identity(
+def test_validator_genuinely_fails_on_a_bridge_row_with_a_fixture_identity_that_is_neither_employee_nor_sa(
     bridge, mig_ids, fixture_employee_ids, fixture_sa_ids
 ):
+    # Same "prove it fails, don't just assert it should" standard as the
+    # employee-ID case above, but for the widened OR-check specifically
+    # -- confirms fixture_identity's broadened validation (employee_id
+    # OR sa_id) doesn't accidentally become "anything passes."
     corrupted = copy.deepcopy(bridge)
-    corrupted["bridges"][4]["nhi_identity"] = "sa-does-not-exist@nowhere.iam.gserviceaccount.com"
+    bad_value = "sa-does-not-exist@nowhere.iam.gserviceaccount.com"
+    corrupted["bridges"][4]["fixture_identity"] = bad_value
     assert corrupted["bridges"][4]["mig_identity"] == "orphan-svc"  # confirm we mutated the right row
-    assert corrupted["bridges"][4]["nhi_identity"] not in fixture_sa_ids
+    assert bad_value not in fixture_employee_ids and bad_value not in fixture_sa_ids
 
     with pytest.raises(AssertionError, match="sa-does-not-exist"):
         validate_bridge(corrupted, mig_ids, fixture_employee_ids, fixture_sa_ids)
+
+
+def test_fixture_identity_accepts_a_real_gcp_sa_id_not_just_employee_ids(
+    bridge, mig_ids, fixture_employee_ids, fixture_sa_ids
+):
+    # The actual behavior this session's fix introduces: fixture_identity
+    # must validate against fixture_employee_ids OR fixture_sa_ids, since
+    # both are real, synthetic-fixture identities that can legitimately
+    # appear there. BRIDGE005 (orphan-svc) is the real, live example.
+    by_mig_id = {row["mig_identity"]: row for row in bridge["bridges"]}
+    orphan_svc_row = by_mig_id["orphan-svc"]
+    assert orphan_svc_row["fixture_identity"] in fixture_sa_ids
+    assert orphan_svc_row["fixture_identity"] not in fixture_employee_ids
+    assert orphan_svc_row["nhi_identity"] is None
+    # Must not raise -- this is the real row, already exercised by
+    # test_real_bridge_file_is_valid, but asserted explicitly here too
+    # since it's the specific behavior under test.
+    validate_bridge(bridge, mig_ids, fixture_employee_ids, fixture_sa_ids)
+
+
+def test_nhi_identity_is_null_on_every_row_and_undefined_target_is_not_silently_validated(bridge):
+    # nhi_identity's real validation target stays genuinely undefined
+    # for now (reserved for a real, external NHI like claude-code, if a
+    # future row ever needs one) -- confirms no row currently populates
+    # it, so there's nothing for the deliberately-weak string-only check
+    # in validate_bridge() to be silently papering over today.
+    for row in bridge["bridges"]:
+        assert row["nhi_identity"] is None, (
+            f"{row['bridge_id']}: nhi_identity is populated ({row['nhi_identity']!r}) but has no "
+            "real source to validate against yet -- see validate_bridge()'s own comment"
+        )
 
 
 def test_validator_genuinely_fails_when_a_mig_identity_is_missing_entirely(
