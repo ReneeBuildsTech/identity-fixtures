@@ -1,5 +1,130 @@
 # Build Log -- identity-fixtures
 
+## Identity Bridge Table + claude-code NHI Entry (2026-09-17)
+
+Adds `bridge/identity_bridge.json` -- a **declared** identity-alias
+bridge between three real/synthetic populations with zero organic
+overlap: MIG's real (sanitized) `config/identity_map.json`, this
+repo's own synthetic fintech roster/service-account population, and
+zero-trust-mcp's real `claude-code` agent identity. Declared, not
+discovered: every row is an intentional test alias chosen for
+cross-project correlation testing, never presented as evidence of a
+real-world identity match -- the file's own top-level `_description`
+and `docs/SCHEMA.md`'s new section both say so explicitly, since
+conflating the two would be a real, damaging category error for
+anything downstream that reads this file.
+
+### Investigated before writing anything
+
+- Re-read MIG's real `config/identity_map.json` directly (not from any
+  prior session's notes, per explicit instruction) -- confirmed
+  unchanged: `admin-user`, `guest-eve`, `guest-frank`,
+  `orphan-drift-user`, `orphan-svc`, 5 identities total.
+- **guest-eve/guest-frank's best-fit case type, left open in scoping**:
+  both have a real Okta username but null `aws_iam_user`/`gcp_identity`
+  -- no case type is a literal mechanism match. `unmapped_live_user` is
+  defined as total *absence* from `identity_map.csv`, not presence
+  with null fields; `stale_identity_map` needs a live value to diverge
+  from, which neither guest has; `orphaned_no_okta` is the literal
+  structural inverse (live AWS, missing Okta). Landed on
+  `unmapped_live_user` as the closest available concept (a real, live
+  identity insufficiently reconciled across systems), explicitly
+  flagged as approximate, not exact. Checked MIG's own build history
+  (`ITDR_WAVE_BUILD_LOG.md`, `ADR-008`) for any real fact
+  distinguishing guest-eve from guest-frank specifically -- found none;
+  both are referenced identically everywhere as MIG's paired lab
+  identities with the same null-footprint shape. Rather than inventing
+  an artificial distinction, aliased both to the *same* case type but
+  two *different* real `unmapped_live_user` employees (`EMP0016`,
+  `EMP0026`), so the bridge doesn't collapse two distinct real MIG
+  identities onto one fixture row.
+- **`orphan-drift-user`**: exact match, not approximate --
+  `aws_iam_user='orphan-drift-user'` with `okta_username=null` is
+  identity-fixtures' `orphaned_no_okta` definition verbatim, aliased to
+  a real `orphaned_no_okta` employee (`EMP0004`) with the identical
+  shape.
+- **GCP orphaned/unmapped-service-account case-type gap, confirmed
+  empirically, not assumed from `docs/SCHEMA.md`'s prose**: read
+  `gcp_ground_truth.csv`'s real distinct `case_type` values directly --
+  exactly `{clean, gcp_shadowed_binding, unused_service_account_key}`.
+  No case type models an ownerless/untracked service account. True,
+  confirmed, not just documented as true.
+- **Closest GCP fixture SA for `orphan-svc`**: read all 12 real
+  `gcp_service_accounts.csv` rows and all 5 real
+  `unused_service_account_key` ground-truth entries. Picked
+  `sa-finance-adhoc-export@finance-reporting-7b1e4.iam.gserviceaccount.com`
+  specifically because its own `purpose` field is the only one of the
+  five that explicitly says the SA was never cleaned up ("One-time
+  export requested for an audit, never cleaned up") -- the strongest
+  real textual signal of lost ownership among the candidates, not an
+  arbitrary pick among five otherwise-equal rows. Documented plainly
+  that this is the closest *available* option, not a real match for
+  `orphan-svc`'s actual defining trait (zero human/IdP linkage at all)
+  -- no fixture case type captures that dimension, which is the
+  backlog item below.
+- **admin-user**: aliased to `EMP0430` (Cassius Dimeworth, IAM
+  Administrator), one of the real 6-person "legit admin" cohort --
+  matches MIG's own characterization of `admin-user`/`DENYLIST_ENTRY_27` as a
+  legitimate, actively-used operational credential, not an anomaly
+  (`ITDR_WAVE_BUILD_LOG.md`). Approximate, not exact: MIG's identity is
+  one named credential; `EMP0430` is one of six structurally
+  equivalent cohort members.
+
+### Built
+
+- `bridge/identity_bridge.json` -- 5 bridge rows (one per real MIG
+  identity, comprehensive coverage), each with `bridge_id`,
+  `mig_identity`, `fixture_identity`, `nhi_identity`, `identity_class`
+  (`human` \| `service_account` \| `ai_agent`), `match_quality` (`exact`
+  \| `approximate`), and a specific, non-boilerplate `rationale` --
+  plus a separate `nhi_registry` section extending the `principal_type`
+  vocabulary (documented elsewhere as `user` \| `service_account`) with
+  a new `ai_agent` value and one real entry for `claude-code`,
+  referencing zero-trust-mcp's real `policy/allowlist.json` by its real
+  GitHub path -- no policy content copied into this repo.
+- `tests/test_identity_bridge.py` -- loads MIG's real
+  `identity_map.json` and this repo's real `load_roster()`/
+  `load_gcp_service_accounts()` (never hardcoded expected values) and
+  asserts every bridge reference actually resolves, every rationale is
+  non-empty and not duplicated verbatim across rows, and all 5 MIG
+  identities are covered. **Proved the negative, not just asserted
+  it**: three tests deliberately corrupt a copy of the bridge (a
+  nonexistent `fixture_identity`, a nonexistent `nhi_identity`, a
+  missing MIG identity) and confirm the validator genuinely raises --
+  and, as a live demonstration matching this whole portfolio's own
+  standard, the real committed file was temporarily edited to
+  reference a nonexistent employee ID, confirmed to make
+  `test_real_bridge_file_is_valid` genuinely fail with a specific
+  error, then reverted (`diff` against a backup confirmed byte-identical
+  restoration) before the suite was re-run clean.
+- `docs/SCHEMA.md` -- new section documenting the bridge as a declared
+  alias mechanism, explicitly not a discovered/inferred match.
+
+### Backlog (not built, deferred)
+
+- **GCP-side case type gap**: no `gcp_ground_truth.csv` case type
+  models an ownerless/untracked/orphaned service account (confirmed
+  empirically above) -- the closest existing case,
+  `unused_service_account_key`, tests a different real question ("is
+  this live key ever exercised") than "does anyone still administer
+  this SA at all." A real `gcp_orphaned_service_account` (or similarly
+  named) case type is a candidate for a future session, once there's a
+  concrete detection use case asking for it specifically -- not
+  invented speculatively here just because this session's bridging
+  work exposed the gap.
+
+### Real test results
+
+`pytest tests/ -q` -> **36 passed** (26 prior + 10 new), zero
+regressions to the existing 26.
+
+### Not touched (additive only, as scoped)
+
+MIG's `config/identity_map.json`; this repo's `roster.csv`,
+`identity_map.csv`, `ground_truth.csv`, `gcp_service_accounts.csv`,
+`gcp_ground_truth.csv`, `gcp_iam_bindings.csv`; zero-trust-mcp's
+`policy/allowlist.json` (referenced by path only, never copied).
+
 ## GCP-Side Data Added (2026-09-15)
 
 Mirrors the AWS roster/activity build's rigor for a GCP-native surface,

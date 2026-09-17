@@ -218,3 +218,48 @@ username" to drift from the way Okta/AWS usernames do (the same Google
 identity is used end-to-end). Forcing a parallel GCP drift case would
 mean inventing a mismatch GCP doesn't actually have a real-world
 equivalent for, so this session didn't.
+
+**Known gap, backlog, not built**: no GCP case type models an
+ownerless/untracked/orphaned service account -- confirmed empirically
+(`gcp_ground_truth.csv`'s real `case_type` values are exactly `clean`,
+`gcp_shadowed_binding`, `unused_service_account_key`), not assumed.
+`unused_service_account_key` tests a different real question ("is this
+live key ever exercised") than "does anyone still administer this SA
+at all." See `BUILD_LOG.md`'s identity-bridge session for the real
+finding that surfaced this.
+
+## `bridge/identity_bridge.json` -- a declared alias mechanism, not a discovered identity match
+
+This file is a **declared** cross-project identity bridge, built to
+unblock testing for `ciem-engine`'s and `zero-trust-mcp`'s own
+correlation work, both of which independently confirmed **zero real
+overlap** between MIG's real (sanitized) `config/identity_map.json`
+identities and this repo's synthetic population (see those repos' own
+`BUILD_LOG.md`s). Every row is a human/agent-chosen alias for testing
+purposes -- **never** a claim that, say, `guest-eve` and `EMP0016` are
+"the same identity" in any real-world sense. A consumer that treats
+this file as a discovered match rather than a declared one is
+misusing it; the file's own top-level `_description` says the same
+thing.
+
+- **`bridges`** (5 rows, one per real MIG identity): `bridge_id`,
+  `mig_identity` (a real key from MIG's `identity_map.json`),
+  `fixture_identity` (a real `roster.csv` `employee_id`, or `null`),
+  `nhi_identity` (a real `gcp_service_accounts.csv` `sa_id`, or
+  `null` -- exactly one of `fixture_identity`/`nhi_identity` is
+  populated per row), `identity_class` (`human` \| `service_account` \|
+  `ai_agent`), `match_quality` (`exact` \| `approximate` -- most rows
+  are approximate by nature, since the two populations were never
+  designed to overlap; `orphan-drift-user` is the one exact case-type
+  match), and a `rationale` specific to that row (never boilerplate
+  reused across rows).
+- **`nhi_registry`**: extends the `principal_type` vocabulary
+  documented above (`user` \| `service_account`, used by
+  `gcp_iam_bindings.csv`/`gcp_activity.parquet`/`gcp_ground_truth.csv`)
+  with a new `ai_agent` value -- **additive only**, this does not
+  change those existing files' own `principal_type` column, which
+  stays GCP-specific and untouched (an AI agent isn't a GCP principal
+  and has no row in any of them). One real entry: `claude-code`,
+  zero-trust-mcp's one real agent identity, referencing that project's
+  real `policy/allowlist.json` by its real GitHub path --
+  `source_of_truth_ref`, never a copy of the policy content itself.

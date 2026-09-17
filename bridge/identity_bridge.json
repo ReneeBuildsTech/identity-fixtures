@@ -1,0 +1,63 @@
+{
+  "_description": "Declared identity-alias bridge between MIG's real (sanitized) lab identities (config/identity_map.json in multicloud-identity-governance), this repo's own synthetic fintech roster/service-account population, and zero-trust-mcp's real agent identity. Every row below is a DECLARED alias chosen for cross-project correlation testing -- NOT a discovered or inferred identity match. MIG's real identities and this repo's synthetic population have zero organic overlap on any join field, confirmed empirically in both ciem-engine's and zero-trust-mcp's own correlation sessions (see their respective BUILD_LOGs). This file exists to unblock that gap for testing purposes only; any consumer must treat entries here as intentional test aliases, never as evidence of a real-world identity match.",
+  "bridges": [
+    {
+      "bridge_id": "BRIDGE001",
+      "mig_identity": "admin-user",
+      "fixture_identity": "EMP0430",
+      "nhi_identity": null,
+      "identity_class": "human",
+      "match_quality": "approximate",
+      "rationale": "MIG's admin-user (aws_iam_user 'DENYLIST_ENTRY_27') is a real, actively-used, legitimate elevated-privilege operational credential per MIG's own ITDR_WAVE_BUILD_LOG.md ('this environment's own legitimate, actively-used operational credential, not a plausible finding for either tool') -- not an anomaly. EMP0430 (Cassius Dimeworth, IAM Administrator) is one of identity-fixtures' real 6-person 'legit admin' cohort: real platform-admins group membership that IS genuinely exercised in the activity log (case_type=clean), the same 'sanctioned broad access, actually used' pattern MIG's admin-user represents. Approximate, not exact: MIG's admin-user is a single named operational identity; EMP0430 is one of six structurally-equivalent legit-admin-cohort employees, chosen as a representative rather than a uniquely-identified analog. EMP0430 also already appears as a real, precedented identity in ciem-engine's own correlation test fixtures (a real scored heuristic finding) -- a point of continuity noted here, not the basis for the choice."
+    },
+    {
+      "bridge_id": "BRIDGE002",
+      "mig_identity": "guest-eve",
+      "fixture_identity": "EMP0016",
+      "nhi_identity": null,
+      "identity_class": "human",
+      "match_quality": "approximate",
+      "rationale": "MIG's real identity_map.json shows guest-eve with a real Okta username (guest+eve@example.com) but null aws_iam_user and null gcp_identity -- a live IdP identity with no linked cloud footprint. No identity-fixtures case type is a literal mechanism match: unmapped_live_user is defined as total ABSENCE from identity_map.csv, not presence-with-null-fields; stale_identity_map requires a live value to diverge FROM, which guest-eve has none of; orphaned_no_okta is the literal structural inverse (live AWS, missing Okta). unmapped_live_user is the closest available concept -- a real, live identity insufficiently reconciled/visible across systems. EMP0016 (Henrietta Actuary-Jones) is a real unmapped_live_user case: live Okta+AWS activity, absent from identity_map.csv entirely. Checked MIG's own build history (ITDR_WAVE_BUILD_LOG.md, ADR-008) for any real fact distinguishing guest-eve from guest-frank and found none -- both are referenced identically everywhere as MIG's paired 'guest' lab identities with the same null-footprint shape, so no artificial distinction was invented here."
+    },
+    {
+      "bridge_id": "BRIDGE003",
+      "mig_identity": "guest-frank",
+      "fixture_identity": "EMP0026",
+      "nhi_identity": null,
+      "identity_class": "human",
+      "match_quality": "approximate",
+      "rationale": "Identical real shape and identical reasoning to guest-eve (BRIDGE002) -- MIG's identity_map.json entries for guest-eve and guest-frank are structurally indistinguishable (same fields, same null pattern), and no distinguishing real fact was found across MIG's build history despite checking directly. Aliased to a DIFFERENT real unmapped_live_user employee (EMP0026, Thaddeus Fiduciary) than guest-eve's EMP0016, so this bridge doesn't collapse two distinct real MIG identities onto one fixture row, while drawing from the same case-type pool for the same underlying reason."
+    },
+    {
+      "bridge_id": "BRIDGE004",
+      "mig_identity": "orphan-drift-user",
+      "fixture_identity": "EMP0004",
+      "nhi_identity": null,
+      "identity_class": "human",
+      "match_quality": "exact",
+      "rationale": "MIG's real identity_map.json shows orphan-drift-user with aws_iam_user='orphan-drift-user' (a real, live AWS identity) and okta_username=null -- exactly identity-fixtures' orphaned_no_okta definition ('live AWS identity, no IdP link'), corroborated by MIG's own ITDR_WAVE_BUILD_LOG.md ('orphan-drift-user exists but has zero access keys'). EMP0004 (Zinnia Underwriter) is a real orphaned_no_okta case with the identical real shape: live AWS IAM user, empty okta_username, absent from identity_map.csv entirely -- a literal case-type match, not an approximation."
+    },
+    {
+      "bridge_id": "BRIDGE005",
+      "mig_identity": "orphan-svc",
+      "fixture_identity": null,
+      "nhi_identity": "sa-finance-adhoc-export@finance-reporting-7b1e4.iam.gserviceaccount.com",
+      "identity_class": "service_account",
+      "match_quality": "approximate",
+      "rationale": "MIG's real identity_map.json shows orphan-svc as GCP-only (gcp_identity='user@example.com', null okta_username, null aws_iam_user) -- a bare service-account identity with zero human/IdP linkage of any kind. identity-fixtures' GCP ground truth has no case type modeling an ownerless/untracked service account at all (confirmed empirically: gcp_ground_truth.csv's only non-clean case types are gcp_shadowed_binding and unused_service_account_key -- see this repo's BUILD_LOG.md backlog note). Among the 5 real unused_service_account_key SAs, sa-finance-adhoc-export is the closest available option, not a perfect match: its own purpose field explicitly states 'One-time export requested for an audit, never cleaned up' -- the strongest textual signal of lost ownership/abandonment among the five candidates (the other four describe SAs with an ongoing, currently-relevant purpose despite an unused key). This is the closest available real SA to alias orphan-svc to, not evidence that GCP fixture data models orphan-svc's actual defining trait (total absence of any human/IdP linkage) -- no fixture case type captures that dimension at all, which is exactly the backlog gap this session documents separately."
+    }
+  ],
+  "nhi_registry": {
+    "_description": "Extends identity-fixtures' principal_type vocabulary (documented for gcp_iam_bindings.csv/gcp_activity.parquet/gcp_ground_truth.csv as user | service_account) with a new ai_agent value, for cross-repo NHI-bridging purposes only. This does NOT change those existing CSV/Parquet files' own principal_type column -- they remain GCP-specific and untouched; an AI agent is not a GCP principal and has no row in any of them. This registry is the new, additive, parallel home for ai_agent-class NHI entries.",
+    "entries": [
+      {
+        "nhi_id": "NHI001",
+        "principal_type": "ai_agent",
+        "identity_name": "claude-code",
+        "source_system": "zero-trust-mcp",
+        "source_of_truth_ref": "https://github.com/ReneeBuildsTech/zero-trust-mcp/blob/main/policy/allowlist.json",
+        "rationale": "claude-code is zero-trust-mcp's one real agent identity, resolved from a bearer token via that gateway's identity.py -- never a credential itself. Its real, current allow-list grants live in zero-trust-mcp's own policy/allowlist.json, that project's real source of truth. Referenced here by its real GitHub path, not duplicated, so this registry can never drift out of sync with the real, authoritative file by holding a stale copy of policy content that belongs to a different project."
+      }
+    ]
+  }
+}
