@@ -8,6 +8,7 @@ docstring before wiring it into anything that's supposed to be doing real
 detection.
 """
 
+import json
 from importlib import resources
 from io import BytesIO, StringIO
 
@@ -100,3 +101,32 @@ def load_gcp_ground_truth() -> pd.DataFrame:
     (identities with at least one gcp_iam_bindings row), not every
     employee in the roster."""
     return _read_csv("gcp_ground_truth.csv")
+
+
+def load_identity_bridge() -> dict:
+    """The real, committed declared identity-alias bridge between MIG's
+    real (sanitized) identity_map.json identities, this package's own
+    synthetic roster/service-account population, and any registered
+    real external non-human identity (see the returned dict's
+    "nhi_registry" section -- currently one real entry, zero-trust-mcp's
+    "claude-code").
+
+    Every "bridges" row is a DECLARED alias for cross-project
+    correlation testing, never a discovered/inferred identity match --
+    see the returned dict's own top-level "_description" key, which
+    says the same thing and should be treated as authoritative.
+
+    A real packaging correction, not the original shape: this file
+    shipped for one prior session as a bare repo-root bridge/
+    directory, readable only by accident of an editable/source-checkout
+    install (identity_fixtures.__file__ happening to resolve into a
+    live source tree a sibling bridge/ directory could be found next
+    to). A real, documented consumer (ciem-engine) correctly flagged
+    that this would silently fail against this package's own real,
+    documented distribution mechanism (`pip install git+https://...`),
+    which only ever vendors this package's own data (see
+    pyproject.toml's package-data declaration) -- never a repo-root
+    directory outside it. The file itself is unchanged content-wise;
+    only its location and how it's loaded changed."""
+    raw = resources.files(_DATA_PACKAGE).joinpath("identity_bridge.json").read_bytes()
+    return json.loads(raw.decode("utf-8"))

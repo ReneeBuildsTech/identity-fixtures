@@ -1,8 +1,17 @@
 """
-test_identity_bridge.py -- validates bridge/identity_bridge.json, the
-declared identity-alias bridge between MIG's real (sanitized)
-identity_map.json, this repo's own synthetic roster/service-account
-population, and zero-trust-mcp's real claude-code agent identity.
+test_identity_bridge.py -- validates the real, committed declared
+identity-alias bridge between MIG's real (sanitized) identity_map.json,
+this repo's own synthetic roster/service-account population, and
+zero-trust-mcp's real claude-code agent identity.
+
+Loaded via identity_fixtures.load_identity_bridge() -- real package
+data (identity_fixtures/data/identity_bridge.json), served through
+importlib.resources the same way every other loader in this package
+works, not a hardcoded repo-root filesystem path. That packaging fix is
+this session's own change (see BUILD_LOG.md); this test file exercising
+the real public loader, rather than reading the file off disk directly,
+is what would have caught the original gap had it run against a real
+non-editable install from the start.
 
 Every check below loads REAL sources (MIG's real identity_map.json off
 disk, this repo's real load_roster()/load_gcp_service_accounts()) and
@@ -11,9 +20,9 @@ hardcoded expected values, which would validate nothing about whether
 the bridge stayed in sync with its real sources.
 
 This is a DECLARED alias mechanism, not a discovered/inferred identity
-match -- see bridge/identity_bridge.json's own top-level "_description"
-and BUILD_LOG.md for why. These tests confirm the declared references
-are real and resolvable, not that they represent a genuine real-world
+match -- see the bridge's own top-level "_description" key and
+BUILD_LOG.md for why. These tests confirm the declared references are
+real and resolvable, not that they represent a genuine real-world
 identity match (they don't, and never claim to).
 """
 
@@ -23,9 +32,8 @@ from pathlib import Path
 
 import pytest
 
-from identity_fixtures import load_gcp_service_accounts, load_roster
+from identity_fixtures import load_gcp_service_accounts, load_identity_bridge, load_roster
 
-BRIDGE_PATH = Path(__file__).resolve().parents[1] / "bridge" / "identity_bridge.json"
 MIG_IDENTITY_MAP_PATH = Path("/home/user/multicloud-identity-governance-NEW/config/identity_map.json")
 
 pytestmark = pytest.mark.skipif(
@@ -39,8 +47,7 @@ pytestmark = pytest.mark.skipif(
 
 
 def _load_bridge() -> dict:
-    with open(BRIDGE_PATH) as f:
-        return json.load(f)
+    return load_identity_bridge()
 
 
 def _load_mig_identities() -> set[str]:

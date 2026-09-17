@@ -228,7 +228,20 @@ live key ever exercised") than "does anyone still administer this SA
 at all." See `BUILD_LOG.md`'s identity-bridge session for the real
 finding that surfaced this.
 
-## `bridge/identity_bridge.json` -- a declared alias mechanism, not a discovered identity match
+## `identity_bridge.json` -- a declared alias mechanism, not a discovered identity match
+
+Real package data at `identity_fixtures/data/identity_bridge.json`,
+loaded via `load_identity_bridge()` -- same `importlib.resources`
+mechanism every other loader in this package uses. **Not** at
+`bridge/identity_bridge.json` (a bare repo-root directory) -- that was
+this file's original, incorrectly-packaged location for one session:
+readable only by accident of an editable/source-checkout install, and
+silently absent from a real `pip install git+https://...` wheel
+install, this package's own documented distribution mechanism. Moved
+into real package data and given a real loader; see `BUILD_LOG.md` for
+the correction and how it was verified (a real wheel, installed
+non-editable into a fresh temp venv, with no source tree anywhere
+nearby).
 
 This file is a **declared** cross-project identity bridge, built to
 unblock testing for `ciem-engine`'s and `zero-trust-mcp`'s own

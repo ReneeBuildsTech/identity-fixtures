@@ -25,4 +25,4 @@ Repository = "https://github.com/ReneeBuildsTech/identity-fixtures"
 where = ["src"]
 
 [tool.setuptools.package-data]
-identity_fixtures = ["data/*.csv", "data/*.parquet"]
+identity_fixtures = ["data/*.csv", "data/*.parquet", "data/*.json"]

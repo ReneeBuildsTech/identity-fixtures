@@ -1,5 +1,90 @@
 # Build Log -- identity-fixtures
 
+## Identity-Bridge Packaging Correction (2026-09-17)
+
+A real gap in the original bridge-building session that was missed,
+not deliberately deferred: `bridge/identity_bridge.json` was never
+registered as package data, so it only ever worked by accident of an
+editable/source-checkout install. Confirmed and closed this session,
+prompted by a real, correct finding a consuming repo (ciem-engine)
+flagged after hitting it directly.
+
+### Investigated before changing anything
+
+- Read `pyproject.toml`'s real, current packaging config directly:
+  `[tool.setuptools.package-data] identity_fixtures = ["data/*.csv",
+  "data/*.parquet"]` -- every existing data file (`roster.csv`,
+  `activity.parquet`, the GCP CSVs) ships from *inside* the
+  `identity_fixtures` package (`src/identity_fixtures/data/`), served
+  via `importlib.resources` in `loaders.py`. `bridge/
+  identity_bridge.json` lived at the repo root, a *sibling* of `src/`
+  -- not merely missing a glob entry, but structurally outside
+  anything `package-data` can ever cover, since setuptools only
+  bundles files that live inside a package's own directory tree. A
+  glob addition alone could never have fixed this; the file had to
+  move.
+- Checked whether `nhi_registry` needed a separate fix: confirmed
+  directly (searched the whole repo for any other file, found none)
+  that it's a top-level key *inside* `identity_bridge.json` itself, not
+  a separate file -- same file, same gap, fixed together, nothing
+  additional needed.
+
+### Fixed
+
+- Moved `bridge/identity_bridge.json` -> `src/identity_fixtures/data/
+  identity_bridge.json` (`git mv`, removed the now-empty `bridge/`
+  directory). Content byte-for-byte unchanged -- this was packaging
+  only, per explicit instruction.
+- `pyproject.toml`: `package-data` glob extended to `"data/*.json"`,
+  the same mechanism as the existing `.csv`/`.parquet` entries, not a
+  new one.
+- Added a real `load_identity_bridge()` to `loaders.py` (and exported
+  it from `__init__.py`), matching every other loader's own
+  `importlib.resources` pattern exactly -- this package now owns
+  loading its own bridge data via its own public API, rather than
+  leaving every consumer to reimplement ad-hoc path arithmetic against
+  `identity_fixtures.__file__` the way ciem-engine's own
+  `load_identity_bridge()` currently does (see "Left open" below).
+- `tests/test_identity_bridge.py` updated to load via the new public
+  loader instead of a hardcoded repo-root filesystem path -- this test
+  file now genuinely exercises the real packaging path, which is what
+  would have caught the original gap immediately had it existed from
+  the start.
+
+### Proven the real way, not by re-running `pip install -e .`
+
+`pip install -e .` was never broken -- confirming it still works would
+have proven nothing. Instead, matching this repo's own original
+verification standard exactly: built a real wheel (`python -m build
+--wheel`), confirmed `identity_bridge.json` is genuinely inside it
+(`zipfile` listing, not assumed), then installed that wheel into a
+*fresh*, non-editable temp venv (`pip install <wheel path>`, no `-e`)
+with zero connection to this checkout. Confirmed live: `pip show`
+reported no `Editable project location` at all, `identity_fixtures.__file__`
+resolved into the temp venv's own `site-packages`, and -- run from
+`/tmp`, nowhere near any source tree -- `identity_fixtures.load_identity_bridge()`
+successfully loaded the real packaged file, including the exact,
+correct `orphan-svc` -> `sa-finance-adhoc-export@...` mapping (content
+untouched, confirming this was purely a packaging fix). This is
+precisely the scenario an editable-only fix would have silently passed
+straight through.
+
+### Real test results
+
+`python -m pytest tests/ -q` -> **38 passed**, zero regressions, both
+in the normal editable dev install and independently confirmed via the
+fresh non-editable wheel install above.
+
+### Left open, flagged for a future ciem-engine-side session
+
+ciem-engine's own `ingestion.load_identity_bridge()` still works (its
+path-arithmetic hack against `identity_fixtures.__file__` continues to
+resolve correctly for the editable install it happens to use in dev),
+but it's now unnecessary -- it should be updated to call this
+package's own new, real `load_identity_bridge()` instead. Not touched
+here: this session is identity-fixtures-side packaging only, and
+ciem-engine is a separate repo or session's work.
+
 ## BRIDGE005 Field-Placement Correction (2026-09-17)
 
 A real bug in the row this same session's own tests never could have
