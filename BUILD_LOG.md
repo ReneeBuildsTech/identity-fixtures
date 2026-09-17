@@ -1,5 +1,104 @@
 # Build Log -- identity-fixtures
 
+## BRIDGE005 Revisit -- orphan-svc's Alias, Now Against `orphaned_service_account` (2026-09-17)
+
+Follow-up to the `orphaned_service_account` case type just built:
+revisits `BRIDGE005` (MIG's real `orphan-svc`) now that a
+better-fitting GCP case type exists. Re-pointed the alias, but did
+**not** upgrade `match_quality` to `exact` -- real investigation found
+the task's own working assumption (that `orphan-svc`'s real condition
+*is* "zero live IAM bindings") doesn't hold up against MIG's actual
+detection code, which matters more than what the case type's name
+suggests.
+
+### Investigated before changing anything
+
+- Read `BRIDGE005`'s current row and all 8 new `orphaned_service_account`
+  SAs' real fields/backstories directly (not from any prior session's
+  summary) -- confirmed exact current state before touching anything.
+- **Re-confirmed MIG's real `orphan-svc` entry in `config/identity_map.json`
+  fresh** -- unchanged: `gcp_identity` set, `okta_username`/`aws_iam_user`
+  both null.
+- **Read MIG's actual detection code directly, rather than trust the
+  word "orphan" or this task's own framing** -- and found the real
+  mechanism is *not* about IAM bindings at all:
+  `scripts/identity_map.py`'s `is_orphaned()` docstring states plainly:
+  "Returns True if this identity has an AWS or GCP presence but no live
+  Okta presence -- the core ORPHANED_ACCOUNT condition." `scripts/diff.py`'s
+  `run_diff()` confirms `orphan-svc` is flagged via exactly this check.
+  This is an identity-reconciliation gap (cloud presence, no live
+  Okta/IdP link) -- structurally identical to the AWS side's
+  `orphaned_no_okta`, not a permissions/bindings check.
+- Found a second, directly relevant real data point while reading
+  `scripts/diff.py`: MIG's own team explicitly built a *separate* check,
+  `check_ungoverned_service_accounts()`/`UNGOVERNED_SERVICE_ACCOUNT`
+  (applied to a different real identity, `DENYLIST_ENTRY_29`), and its
+  own docstring records an explicit decision *not* to reuse
+  `is_orphaned()` for service accounts: "that check's no-Okta-presence-
+  equals-risk model doesn't generalize to service accounts, which have
+  no Okta presence by design, not as an anomaly." MIG's own team
+  already investigated and rejected the exact conflation this task's
+  framing risked making.
+
+### The honest conclusion: better proxy, still approximate
+
+`orphan-svc`'s real, only detection mechanism is "no Okta/IdP link" --
+identity-fixtures has no GCP case type for that (the GCP analog of
+`orphaned_no_okta`), deliberately not built, for the same reason
+`naming_drift`/`orphaned_no_okta`/`unmapped_live_user` were never
+ported to the GCP side (no separate "GCP username" to drift from).
+Neither `unused_service_account_key` (the original alias) nor the new
+`orphaned_service_account` is an exact mechanism match. **Re-pointed
+anyway, because `orphaned_service_account` is judged the better of the
+two available approximate options**: "never granted a real binding" is
+a closer conceptual analogy to `orphan-svc`'s own "zero human/IdP
+linkage of any kind" character than "granted a real key once, now
+idle" is -- "never governed" reads closer to "never linked" than
+"governed once, then neglected" does. `match_quality` stays
+`approximate`, not `exact`, because the honest investigation doesn't
+support `exact` -- not defaulted to it just because a same-category
+case type now exists, per explicit instruction.
+
+### Which of the 8, and why
+
+`sa-poc-ml-pipeline` -- the specific differentiator is its own purpose
+text: "Created for a machine-learning proof of concept that was
+shelved before launch; never granted a role." `orphan-svc` was itself
+deliberately planted as a lab/test artifact for reconciliation testing
+(`ADR-005`: "synthetic service accounts for reconciliation testing"),
+not an organically-abandoned production resource -- the closest real
+parallel among the 8 is another SA created for an explicit
+test/proof-of-concept purpose that never reached real governance, not
+one that had real production governance and later lost it (which is
+what `sa-decommissioned-etl`/`sa-test-automation-old`/`sa-old-migration-runner`
+represent instead -- a real binding, later revoked).
+
+### Updated
+
+- `identity_bridge.json`'s `BRIDGE005`: `fixture_identity` changed from
+  `sa-finance-adhoc-export@...` to `sa-poc-ml-pipeline@...`; `rationale`
+  rewritten in full to reflect the real investigation above, not
+  reusing the old text. `identity_class` and `match_quality`
+  untouched -- confirmed via `git diff`, exactly the two fields
+  changed, nothing else, no other bridge row touched.
+- `docs/SCHEMA.md`: the note pointing at the old alias updated to
+  describe this revisit and its real conclusion; also caught and fixed
+  a stale `bridge/identity_bridge.json` path reference left over from
+  before the packaging-location fix.
+
+### Real test results
+
+`python -m pytest tests/ -q` -> **45 passed**, zero regressions. The
+referential-integrity check (widened in the packaging-fix session to
+accept a real `sa_id` under `fixture_identity`, not just an
+`employee_id`) confirms the new alias resolves correctly against real
+`gcp_service_accounts.csv` data with no further changes needed.
+
+### Not touched
+
+The 8 new SA fixtures themselves; any other bridge row;
+`gcp_service_accounts.csv`/`gcp_iam_bindings.csv`/`gcp_ground_truth.csv`.
+
 ## GCP `orphaned_service_account` Case Type (2026-09-17)
 
 Closes a real backlog gap the identity-bridge session found and

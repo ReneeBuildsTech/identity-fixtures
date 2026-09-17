@@ -245,13 +245,26 @@ below. Scoped to the version that's actually buildable against real,
 existing data: bindings, not a mapping table that doesn't exist.
 
 **This is why `identity-fixtures`' real identity bridge
-(`identity_bridge.json`) had to alias MIG's real `orphan-svc` to an
-*approximate* `unused_service_account_key` match** -- no planted case
-modeled `orphan-svc`'s real shape (a bare service-account identity with
-zero human/IdP linkage of any kind) until this case type existed.
-Revisiting that alias against the new, better-fitting case type is a
-separate, future decision -- not made here (this session doesn't touch
-`bridge/identity_bridge.json` or `BRIDGE005`).
+(`identity_bridge.json`) originally had to alias MIG's real `orphan-svc`
+to an *approximate* `unused_service_account_key` match** -- no planted
+case modeled `orphan-svc`'s real shape until this case type existed.
+Revisited in a later session once `orphaned_service_account` existed:
+re-pointed to a real `orphaned_service_account` instance
+(`sa-poc-ml-pipeline`) as the better available proxy, but **match_quality
+stayed `approximate`, not `exact`** -- reading MIG's actual
+`identity_map.py`/`diff.py` directly showed `orphan-svc`'s real,
+*only* detection mechanism is "GCP identity present, no live Okta/IdP
+link" (`is_orphaned()`'s own docstring), an identity-reconciliation gap
+structurally identical to the AWS side's `orphaned_no_okta` -- not an
+IAM-binding check at all. `orphaned_service_account`'s zero-bindings
+condition is a better conceptual analogy than a stale key ("never
+governed" reads closer to "never linked" than "governed once, then
+neglected" does), but it is still a different real mechanism from
+`orphan-svc`'s actual condition, which identity-fixtures has no GCP
+case type for at all (that would be the GCP analog of `orphaned_no_okta`,
+deliberately not built for the same reason stated above -- GCP has no
+separate "GCP username" to drift from). See `identity_bridge.json`'s
+`BRIDGE005` row and `BUILD_LOG.md` for the full investigation.
 
 ### GCP case types deliberately not ported from the AWS side
 
