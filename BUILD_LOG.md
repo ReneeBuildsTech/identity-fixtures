@@ -1,5 +1,41 @@
 # Build Log -- identity-fixtures
 
+## BRIDGE005 Closed as a Permanent Limitation, Not an Open Gap (2026-09-17)
+
+Documentation-only closing entry. `orphan-svc`'s `match_quality:
+approximate` alias has now been investigated twice -- see "GCP
+`orphaned_service_account` Case Type" and "BRIDGE005 Revisit" below,
+both same-day sessions -- and reached the same conclusion both times.
+This entry exists because neither prior investigation ever stated
+plainly that the question is closed, which left it reading like an
+open thread inviting a third revisit. It isn't one.
+
+**Both times, the same two alternatives were considered and rejected,
+for real reasons, not by default:**
+
+1. Build a real GCP identity-mapping table so a direct Okta/IdP-link
+   check (the true GCP analog of `orphaned_no_okta`) could be modeled
+   -- rejected both times because GCP principals have no separate "GCP
+   username" to drift from, and inventing a mapping table from scratch
+   to host one case wouldn't be grounded in any real GCP data this
+   fixture already has.
+2. Treat `orphaned_service_account`'s zero-live-bindings condition as
+   the same mechanism as `orphan-svc`'s real condition -- rejected on
+   the second investigation specifically, after reading MIG's actual
+   `identity_map.py`/`diff.py` directly: `orphan-svc`'s only real
+   detection mechanism is "no live Okta/IdP link," not an IAM-binding
+   check. `orphaned_service_account` stays the alias target as the
+   better available *conceptual* proxy, but `match_quality` stays
+   `approximate` because it is not the same mechanism.
+
+**This is now permanent by design, not pending.** No future session
+should re-open this as a gap without new information that changes one
+of the two rejected premises above (concretely: MIG or
+identity-fixtures gaining a real GCP identity-reconciliation table
+that doesn't exist today). See `docs/SCHEMA.md`'s matching closing note
+next to the `orphaned_service_account` documentation for the same
+statement in the schema reference itself.
+
 ## BRIDGE005 Revisit -- orphan-svc's Alias, Now Against `orphaned_service_account` (2026-09-17)
 
 Follow-up to the `orphaned_service_account` case type just built:

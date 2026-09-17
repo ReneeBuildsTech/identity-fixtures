@@ -266,6 +266,40 @@ deliberately not built for the same reason stated above -- GCP has no
 separate "GCP username" to drift from). See `identity_bridge.json`'s
 `BRIDGE005` row and `BUILD_LOG.md` for the full investigation.
 
+**Status: closed, permanent by design -- not pending, not an open
+gap.** `BRIDGE005`'s `match_quality: approximate` has now been
+investigated twice (once when the bridge was first built, with no
+matching GCP case type at all; again after `orphaned_service_account`
+was added specifically to check whether it closed the gap) and reached
+the same conclusion both times. Two alternatives were considered and
+rejected, each for a real, specific reason, not by default:
+
+1. **Building a GCP identity-mapping table to model the Okta/IdP-link
+   mechanism directly** (the true GCP analog of `orphaned_no_okta`) --
+   rejected because GCP principals have no separate "GCP username" to
+   drift from the way Okta/AWS usernames do; inventing a mapping table
+   from scratch just to host this one case wouldn't be grounded in any
+   real, existing GCP data this fixture already has (same reasoning
+   that kept `naming_drift`/`orphaned_no_okta`/`unmapped_live_user` off
+   the GCP side entirely -- see below).
+2. **Treating `orphaned_service_account`'s zero-bindings condition as
+   equivalent to `orphan-svc`'s real mechanism** -- rejected because
+   they are genuinely different real conditions, confirmed by reading
+   MIG's actual `identity_map.py`/`diff.py` directly: `orphan-svc`'s
+   only real detection mechanism is "GCP identity present, no live
+   Okta/IdP link," not an IAM-binding check. `orphaned_service_account`
+   is the better available *conceptual* proxy ("never governed" reads
+   closer to "never linked" than "governed once, then neglected" does),
+   which is why the alias points there -- but a better proxy is still
+   not the same mechanism, so `match_quality` stays `approximate`, not
+   `exact`.
+
+No future session should treat this as an open thread without new
+information that changes one of these two rejected premises (e.g. MIG
+or identity-fixtures gaining a real GCP identity-reconciliation table
+that doesn't exist today). Re-litigating it from scratch a third time
+without that would be re-deriving a conclusion already reached twice.
+
 ### GCP case types deliberately not ported from the AWS side
 
 `naming_drift`, `stale_identity_map`, `orphaned_no_okta`, and
