@@ -65,7 +65,7 @@ schema and what each planted case type is testing.
   the activity log alone.
 
 This mirrors a real pattern found and fixed in `multicloud-identity-governance`
-(`DENYLIST_ENTRY_27`'s membership in `platform-admins`, carrying
+(`<iam-admin-user>`'s membership in `platform-admins`, carrying
 `AdministratorAccess`, shadowing a separately-scoped `GRCPlatformPolicy`) --
 the fixture is modeled directly on that finding rather than an invented
 scenario.

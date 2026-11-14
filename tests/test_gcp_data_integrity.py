@@ -270,9 +270,9 @@ def test_overlap_check_genuinely_detects_a_real_collision(service_accounts, bind
     # unused key) and confirms the identical check function used above
     # correctly flags it.
     colliding_sa = pd.DataFrame([{
-        "sa_id": "sa-deliberately-colliding@DENYLIST_ENTRY_28.iam.gserviceaccount.com",
+        "sa_id": "sa-deliberately-colliding@fixture-project.iam.gserviceaccount.com",
         "display_name": "Deliberate Test Collision",
-        "project_id": "DENYLIST_ENTRY_28",
+        "project_id": "fixture-project",
         "purpose": "exists only to prove the overlap check works",
         "status": "active",
         "created_date": "2024-01-01",
@@ -287,7 +287,7 @@ def test_overlap_check_genuinely_detects_a_real_collision(service_accounts, bind
         _orphaned_service_account_condition(colliding_service_accounts, bindings)
         & _unused_key_condition(colliding_service_accounts)
     )
-    assert overlap == {"sa-deliberately-colliding@DENYLIST_ENTRY_28.iam.gserviceaccount.com"}
+    assert overlap == {"sa-deliberately-colliding@fixture-project.iam.gserviceaccount.com"}
 
 
 def test_no_service_account_has_more_than_one_ground_truth_row(gcp_ground_truth):

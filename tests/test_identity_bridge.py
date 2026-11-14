@@ -28,13 +28,17 @@ identity match (they don't, and never claim to).
 
 import copy
 import json
+import os
 from pathlib import Path
 
 import pytest
 
 from identity_fixtures import load_gcp_service_accounts, load_identity_bridge, load_roster
 
-MIG_IDENTITY_MAP_PATH = Path("/home/user/multicloud-identity-governance-NEW/config/identity_map.json")
+_DEFAULT_MIG_IDENTITY_MAP_PATH = (
+    Path(__file__).resolve().parents[2] / "multicloud-identity-governance-NEW" / "config" / "identity_map.json"
+)
+MIG_IDENTITY_MAP_PATH = Path(os.environ.get("MIG_CONFIG_PATH", str(_DEFAULT_MIG_IDENTITY_MAP_PATH)))
 
 pytestmark = pytest.mark.skipif(
     not MIG_IDENTITY_MAP_PATH.exists(),

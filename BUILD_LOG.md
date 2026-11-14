@@ -68,7 +68,7 @@ suggests.
 - Found a second, directly relevant real data point while reading
   `scripts/diff.py`: MIG's own team explicitly built a *separate* check,
   `check_ungoverned_service_accounts()`/`UNGOVERNED_SERVICE_ACCOUNT`
-  (applied to a different real identity, `DENYLIST_ENTRY_29`), and its
+  (applied to a different real identity, `<identity-name>`), and its
   own docstring records an explicit decision *not* to reuse
   `is_orphaned()` for service accounts: "that check's no-Okta-presence-
   equals-risk model doesn't generalize to service accounts, which have
@@ -501,7 +501,7 @@ anything downstream that reads this file.
   backlog item below.
 - **admin-user**: aliased to `EMP0430` (Cassius Dimeworth, IAM
   Administrator), one of the real 6-person "legit admin" cohort --
-  matches MIG's own characterization of `admin-user`/`DENYLIST_ENTRY_27` as a
+  matches MIG's own characterization of `admin-user`/`<iam-admin-user>` as a
   legitimate, actively-used operational credential, not an anomaly
   (`ITDR_WAVE_BUILD_LOG.md`). Approximate, not exact: MIG's identity is
   one named credential; `EMP0430` is one of six structurally
