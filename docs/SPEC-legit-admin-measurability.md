@@ -75,3 +75,14 @@ Docs change in the same commit: BUILD_LOG.md, docs/SCHEMA.md (the legit-cohort d
 - GCP: a separate piece of work, not a repeat of this change. The 5 legit-broad principals hold roles/iam.securityAdmin, which the engine does not class as admin-level. Making that side measurable needs an engine classification decision as well as a fixtures change (what they hold, plus regenerated GCP activity), and that decision belongs with the scope questions route B raises.
 - Bundling: GCP and route B both touch engine scope, so they are intended to ship under one pin bump and one docs round.
 - Until v2, the ciem-engine README states that AWS is measured and that GCP and route B are dated future work.
+
+## Addendum (2026-12-02): GCP activity check under a fixed hash seed
+
+`gcp_activity.parquet` varies between regenerations because the GCP
+activity path depends on Python hash ordering (`gcp_activity.py:61`), so
+the acceptance checks above cannot compare it to the committed file. The
+GCP activity check is run under a fixed `PYTHONHASHSEED` against the same
+code before and after the change, which shows the conversion moves no GCP
+events. The committed `gcp_activity.parquet` stays as is. All other files
+are still compared byte-for-byte (AWS activity as a data frame equal to
+the baseline).

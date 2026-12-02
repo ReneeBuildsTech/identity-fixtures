@@ -90,16 +90,55 @@ an admin-tell action (`CreateRole`, `AttachRolePolicy`, `PutUserPolicy`,
 `DeleteRole`, `CreateUser`, `TerminateInstances`) -- their broad group
 grant is real but *never exercised*, which is what makes it a genuine
 effective-permissions problem rather than something a log-watcher would
-catch. A small "legit admin" cohort (6 people) also holds
-`platform-admins` membership but *does* occasionally use it --
+catch. A small "legit admin" cohort (6 people, `case_type` `clean`) also
+holds `platform-admins` membership but *does* occasionally use it --
 included so "zero elevated-action usage" isn't a free tell for telling
 shadow cases apart from sanctioned broad access.
+
+**What the legit cohort holds in `aws_iam_policies` (2026-12-02).** The
+earlier text here, and the earlier data, gave every cohort member only
+their role's admin-adjacent policy (`IAMAdminScopedPolicy` or
+`SecurityToolingPolicy`) next to the group grant. That description is
+stale for 5 of the 6. `apply_legit_admin_narrow_grant` (`roster.py`)
+now replaces that policy with a single non-admin narrow policy:
+
+| Role | `aws_iam_policies` now |
+|---|---|
+| IAM Administrator | `ITSupportIAMReadOnly` |
+| Security Manager | `ComplianceAuditReadOnly` |
+| Chief Information Security Officer | `ComplianceAuditReadOnly` |
+
+At the default seed that is EMP0431, EMP0433, EMP0434, EMP0435 and
+EMP0495. EMP0430 is held back on purpose: it is the bridge alias of the
+`multicloud-identity-governance` admin user and `identity_bridge.json`
+references it, so it keeps `IAMAdminScopedPolicy`. Invariants: all six
+still hold `platform-admins` as their only group and stay `clean`, so
+the count of clean holders of `platform-admins` stays exactly 6; the step draws
+no random numbers and adds no seed offset; role, status, every other
+roster column, every label, `identity_map.csv`, the AWS activity and
+every GCP file are unchanged; no converted employee appears in
+`identity_bridge.json` (enforced in `tests/test_legit_admin_cohort.py`).
+
+Purpose: a converted employee holds an admin-level grant plus one narrow
+grant, which gives a shadowed-permission detector something to judge on
+a sanctioned admin. Predictions, not measurements: a false-positive rate
+of 2 of 5 for the converted AWS legit cohort and shadowed-type precision
+of 18 of 20 are expected. These stay predictions until `ciem-engine`
+measures them against the new data.
+
+**Reproducibility note.** Every file except `gcp_activity.parquet`
+regenerates identically for the same seed. The statement that
+generation is deterministic given the same seed is stale for
+`gcp_activity.parquet` only: its content depends on Python's string hash
+ordering, so it can vary between regenerations unless
+`PYTHONHASHSEED` is fixed. The committed file is kept as is; see the
+known-issue entry in `BUILD_LOG.md`.
 
 ## Case type reference (from `ground_truth.csv`, v1 counts)
 
 | `case_type` | count | what it tests |
 |---|---|---|
-| `clean` | 420 | baseline |
+| `clean` | 420 | baseline (includes the 6-person legit admin cohort; 5 of the 6 also hold one narrow non-admin policy, see the activity section above) |
 | `naming_drift` | 20 | fuzzy/deterministic identity reconciliation across HR/Okta/AWS/map |
 | `shadow_permission` | 18 | effective-permission computation (policy UNION group), not policy-reading alone |
 | `stale_identity_map` | 16 | map entries that don't match live state |

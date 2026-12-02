@@ -10,7 +10,10 @@ Usage:
 
 Deterministic given the same seed -- diff the output before committing if
 you change generation logic, so drift/shadow case counts don't silently
-shift.
+shift. That statement is stale for gcp_activity.parquet only: it depends
+on Python hash ordering (gcp_activity.py:61), so compare it under a fixed
+PYTHONHASHSEED and leave the committed file as is unless regenerating it
+deliberately.
 """
 
 import argparse

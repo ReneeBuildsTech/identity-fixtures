@@ -150,6 +150,24 @@ NARROW_POLICIES_BY_ROLE = {
 }
 
 
+# The one legit AWS admin that is NOT converted to a narrow grant by
+# apply_legit_admin_narrow_grant. EMP0430 is the bridge alias of the
+# multicloud-identity-governance admin user, and identity_bridge.json
+# references it, so the cross-repo story depends on it keeping the exact
+# grants it had when the bridge was written.
+BRIDGE_PINNED_EMPLOYEE_ID = "EMP0430"
+
+# Role -> the single non-admin narrow policy a converted legit admin holds
+# in place of the role's admin-adjacent one (IAMAdminScopedPolicy /
+# SecurityToolingPolicy, which ciem-engine classes as admin-level by name).
+# Both targets already exist in NARROW_POLICIES_BY_ROLE.
+LEGIT_ADMIN_NARROW_GRANT_BY_ROLE = {
+    "IAM Administrator": "ITSupportIAMReadOnly",
+    "Security Manager": "ComplianceAuditReadOnly",
+    "Chief Information Security Officer": "ComplianceAuditReadOnly",
+}
+
+
 @dataclass(eq=False)
 class Employee:
     employee_id: str
@@ -309,7 +327,9 @@ def apply_shadow_permission_cases(employees: list[Employee], seed: int = DEFAULT
     return employees
 
 
-def apply_legit_admin_cohort(employees: list[Employee], seed: int = DEFAULT_SEED) -> list[Employee]:
+def apply_legit_admin_cohort(
+    employees: list[Employee], seed: int = DEFAULT_SEED
+) -> tuple[list[Employee], list[Employee]]:
     """
     A handful of genuinely-privileged people (IAM Administrator, Security
     Manager, CISO, VP Engineering) also carry platform-admins
@@ -319,6 +339,9 @@ def apply_legit_admin_cohort(employees: list[Employee], seed: int = DEFAULT_SEED
     cohorts show sparse usage; the difference is whether the broad grant is
     actually job-justified, which is a policy/role judgment, not something
     activity volume alone reveals.
+    Returns (employees, legit_targets) -- the selected employees are
+    returned so later steps can act on exactly this set without a second
+    random draw.
     """
     rng = random.Random(seed + 3)
     candidates = [
@@ -331,6 +354,33 @@ def apply_legit_admin_cohort(employees: list[Employee], seed: int = DEFAULT_SEED
     for e in legit_targets:
         e.aws_iam_groups = list(set(e.aws_iam_groups) | {"platform-admins"})
         # case_type stays "clean" -- this is sanctioned, not a finding.
+    return employees, legit_targets
+
+
+def apply_legit_admin_narrow_grant(
+    employees: list[Employee], legit_targets: list[Employee]
+) -> list[Employee]:
+    """
+    Gives most of the legit AWS admin cohort a narrow, non-admin grant in
+    place of the admin-adjacent role policy, so ciem-engine's detector has
+    a narrow grant to judge on them (see
+    docs/SPEC-legit-admin-measurability.md).
+
+    Deterministic: draws no random numbers and adds no seed offset, so no
+    other generator step sees a different sequence. For each selected
+    employee except BRIDGE_PINNED_EMPLOYEE_ID, the role's narrow policy
+    list is replaced with the single mapped policy. Group membership
+    (platform-admins), role, status, case_type and every other column are
+    left alone. A selected employee whose role has no mapping is left
+    unchanged.
+    """
+    for e in legit_targets:
+        if e.employee_id == BRIDGE_PINNED_EMPLOYEE_ID:
+            continue
+        narrow = LEGIT_ADMIN_NARROW_GRANT_BY_ROLE.get(e.role_title)
+        if narrow is None:
+            continue
+        e.aws_iam_policies = [narrow]
     return employees
 
 
@@ -448,6 +498,7 @@ def apply_drift_cases(employees: list[Employee], seed: int = DEFAULT_SEED) -> tu
 def build_roster(seed: int = DEFAULT_SEED) -> tuple[list[Employee], list[dict]]:
     employees = generate_employees(seed)
     employees = apply_shadow_permission_cases(employees, seed)
-    employees = apply_legit_admin_cohort(employees, seed)
+    employees, legit_targets = apply_legit_admin_cohort(employees, seed)
+    employees = apply_legit_admin_narrow_grant(employees, legit_targets)
     employees, identity_map_rows = apply_drift_cases(employees, seed)
     return employees, identity_map_rows

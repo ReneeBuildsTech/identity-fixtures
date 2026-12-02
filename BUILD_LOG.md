@@ -1,5 +1,72 @@
 # Build Log -- identity-fixtures
 
+## Legit AWS Admins Get a Narrow Grant (2026-12-02)
+
+Implements `docs/SPEC-legit-admin-measurability.md` (shape "replace"):
+5 of the 6 legit AWS admins now hold `platform-admins` plus exactly one
+non-admin narrow policy, so the legit cohort is measurable by a
+shadowed-permission detector instead of being excluded by construction.
+
+**What changed.** `roster.py`: `apply_legit_admin_cohort` now returns
+`(employees, legit_targets)` so the selected set is exposed without a
+second random draw; new `apply_legit_admin_narrow_grant` runs right after
+it in `build_roster`, drawing no random numbers and adding no seed
+offset. Mapping: IAM Administrator -> `ITSupportIAMReadOnly`; Security
+Manager and Chief Information Security Officer ->
+`ComplianceAuditReadOnly`. `BRIDGE_PINNED_EMPLOYEE_ID` (EMP0430) is held
+back because `identity_bridge.json` references it (4 mentions). A selected
+employee whose role has no mapping (VP Engineering is selectable but not
+in the current cohort) is left unchanged.
+
+**Converted at the default seed:** EMP0431, EMP0433 (`IAMAdminScopedPolicy`
+-> `ITSupportIAMReadOnly`), EMP0434, EMP0435, EMP0495
+(`SecurityToolingPolicy` -> `ComplianceAuditReadOnly`).
+
+**Pre-checks.** Both replacement policies already exist in
+`NARROW_POLICIES_BY_ROLE`. Neither is in ciem-engine's
+`ADMIN_ADJACENT_POLICY_NAMES`, so neither becomes a wildcard grant in
+`_direct_policy_grant`. Activity generation reads `aws_iam_groups` and
+`case_type` but never `aws_iam_policies`.
+
+**Verified after regenerating (under `PYTHONHASHSEED=0`).**
+- `roster.csv` differs from the baseline in exactly 5 rows, only in
+  `aws_iam_policies`.
+- `identity_map.csv`, `ground_truth.csv`, `activity.parquet` (byte-identical)
+  and all three GCP CSVs are unchanged.
+- `gcp_activity.parquet` from the changed code is byte-identical to the
+  unchanged-code run under the same hash seed, so the conversion moves no
+  GCP events. The committed `gcp_activity.parquet` was not regenerated into
+  the commit.
+- Clean holders of `platform-admins`: still exactly 6; EMP0430 unchanged.
+- New `tests/test_legit_admin_cohort.py` (9 tests): converted set equals
+  the cohort minus the held-back id; each converted row is
+  `platform-admins` plus one mapped policy; no converted id in
+  `identity_bridge.json`; two same-seed builds equal (roster, identity_map
+  rows and AWS activity only, never GCP activity); plus cohort size, the
+  held-back row, committed-roster agreement and ground-truth labels. No
+  existing test needed changing. Suite: 54 passed.
+
+**Predictions, not measurements.** A converted employee holds an
+admin-level grant plus one narrow grant, so a detector should emit a
+finding for each. From ciem-engine's earlier simulation probe: AWS
+legit-cohort false-positive rate 2 of 5 evaluated, shadowed-type
+precision 18 of 20. These stay predictions until ciem-engine measures
+them against the new pin.
+
+**Known issue (not fixed here, planned with the GCP work in v2):**
+`gcp_activity.parquet` is not reproducible across regenerations. The
+GCP activity path depends on Python hash ordering:
+`build_gcp_activity_for_humans` iterates a `set` of employee ids
+(`gcp_activity.py:61`, `for employee_id in legit_broad_employee_ids`)
+while drawing from one shared random generator, so the draw order, and
+which employee gets which events, changes with `PYTHONHASHSEED`. In a
+default regeneration 5 of 677 rows differed in `principal_ref` (all other
+columns equal); two runs under `PYTHONHASHSEED=0` are byte-identical to
+each other. The committed file is kept as is. The statement that
+generation is deterministic given the same seed is stale for
+`gcp_activity.parquet` only (see `README.md`, `docs/SCHEMA.md` and
+`scripts/regenerate_data.py`).
+
 ## BRIDGE005 Closed as a Permanent Limitation, Not an Open Gap (2026-09-17)
 
 Documentation-only closing entry. `orphan-svc`'s `match_quality:

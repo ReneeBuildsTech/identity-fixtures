@@ -64,6 +64,17 @@ schema and what each planted case type is testing.
   permissions (policy UNION group), not by reading either the policy or
   the activity log alone.
 
+- **A measurable legit AWS admin cohort**: 6 `clean` identities hold
+  `platform-admins` and use it occasionally. 5 of them also hold exactly
+  one narrow, non-admin policy (`ITSupportIAMReadOnly` or
+  `ComplianceAuditReadOnly`) instead of an admin-adjacent role policy, so a
+  detector has a narrow grant to judge on them; the sixth, EMP0430, is
+  held back because the identity bridge references it. Older text
+  describing the cohort as holding only role policies is stale. The
+  false-positive rate and precision effects this is expected to have (2 of
+  5 and 18 of 20) are predictions until `ciem-engine` measures them. See
+  `docs/SPEC-legit-admin-measurability.md`.
+
 This mirrors a real pattern found and fixed in `multicloud-identity-governance`
 (`<iam-admin-user>`'s membership in `platform-admins`, carrying
 `AdministratorAccess`, shadowing a separately-scoped `GRCPlatformPolicy`) --
@@ -92,7 +103,11 @@ python scripts/regenerate_data.py --seed 20260906
 pytest tests/ -q
 ```
 
-Generation is seeded for reproducibility. If you change generator logic,
+Generation is seeded for reproducibility, with one exception: that
+statement is stale for `gcp_activity.parquet`, which can vary between
+regenerations because it depends on Python hash ordering (see the
+known-issue entry in `BUILD_LOG.md`; fix `PYTHONHASHSEED` to compare runs,
+and keep the committed file as is). If you change generator logic,
 diff the output (row counts, `case_type` breakdown) before committing --
 see `BUILD_LOG.md` for a generator bug this exact check caught in v1.
 

@@ -429,11 +429,11 @@ EMP0427,Rufina Nickelby,IT & Security,SecOps Analyst,EMP0435,active,2023-09-01,,
 EMP0428,Ulysses Goldbrooke,IT & Security,SecOps Analyst,EMP0434,active,2020-01-13,,u.goldbrooke,active,goldbrooke_uly,,SecurityToolingPolicy,True
 EMP0429,Petunia Escudobright,IT & Security,SecOps Analyst,EMP0434,active,2023-06-17,,pescudobright,active,petunia.escudobright,,SecurityToolingPolicy,True
 EMP0430,Cassius Dimeworth,IT & Security,IAM Administrator,EMP0435,active,2018-09-26,,cdimeworth,active,cassius.dimeworth,platform-admins,IAMAdminScopedPolicy,True
-EMP0431,Ophelia Collateral,IT & Security,IAM Administrator,EMP0434,active,2025-03-29,,ocollateral,active,ophelia.collateral,platform-admins,IAMAdminScopedPolicy,True
+EMP0431,Ophelia Collateral,IT & Security,IAM Administrator,EMP0434,active,2025-03-29,,ocollateral,active,ophelia.collateral,platform-admins,ITSupportIAMReadOnly,True
 EMP0432,Petunia Obolstone,IT & Security,IAM Administrator,EMP0434,active,2020-07-15,,pobolstone,active,petunia.obolstone,,IAMAdminScopedPolicy,True
-EMP0433,Quentin Duediligence,IT & Security,IAM Administrator,EMP0434,active,2019-04-16,,qduediligence,active,quentin.duediligence,platform-admins,IAMAdminScopedPolicy,True
-EMP0434,Ferdinand Sterling,IT & Security,Security Manager,EMP0435,active,2018-05-23,,fsterling,active,ferdinand.sterling,platform-admins,SecurityToolingPolicy,True
-EMP0435,Kip Vaultworth,IT & Security,Security Manager,EMP0434,active,2019-06-08,,kvaultworth,active,kip.vaultworth,platform-admins,SecurityToolingPolicy,True
+EMP0433,Quentin Duediligence,IT & Security,IAM Administrator,EMP0434,active,2019-04-16,,qduediligence,active,quentin.duediligence,platform-admins,ITSupportIAMReadOnly,True
+EMP0434,Ferdinand Sterling,IT & Security,Security Manager,EMP0435,active,2018-05-23,,fsterling,active,ferdinand.sterling,platform-admins,ComplianceAuditReadOnly,True
+EMP0435,Kip Vaultworth,IT & Security,Security Manager,EMP0434,active,2019-06-08,,kvaultworth,active,kip.vaultworth,platform-admins,ComplianceAuditReadOnly,True
 EMP0436,Marigold Amortization-Brown,Product,Product Manager,EMP0491,active,2024-08-17,,mamortizationbrown,active,marigold.amortizationbrown,,ProductAnalyticsReadOnly,True
 EMP0437,Desmond Custodian,Product,Product Manager,EMP0498,active,2020-12-02,,dcustodian,active,desmond.custodian,,ProductAnalyticsReadOnly,True
 EMP0438,Ferdinand Dimeworth,Product,Product Manager,EMP0493,active,2020-11-03,,,,ferdinand.dimeworth,,ProductAnalyticsReadOnly,True
@@ -493,7 +493,7 @@ EMP0491,Rufina Collateral,Executive,Chief Executive Officer,,active,2025-11-16,,
 EMP0492,Ulysses Pennywhistle,Executive,Chief Financial Officer,EMP0491,active,2025-10-16,,upennywhistle,active,,,,True
 EMP0493,Rosalind Reconcile,Executive,Chief Technology Officer,EMP0491,active,2019-04-06,,rreconcile,active,rosalind.reconcile,,EngineeringS3ReadWrite,True
 EMP0494,Xerxes Nickelby,Executive,Chief Operating Officer,EMP0491,active,2021-11-04,,xnickelby,active,,,,True
-EMP0495,Lucius Overdraft,Executive,Chief Information Security Officer,EMP0491,active,2020-12-13,,loverdraft,active,lucius.overdraft,platform-admins,SecurityToolingPolicy,True
+EMP0495,Lucius Overdraft,Executive,Chief Information Security Officer,EMP0491,active,2020-12-13,,loverdraft,active,lucius.overdraft,platform-admins,ComplianceAuditReadOnly,True
 EMP0496,Bartholomew Copperfield-Rex,Executive,Chief Product Officer,EMP0491,terminated,2022-09-03,2025-10-18,bcopperfieldrex,deprovisioned,,,,True
 EMP0497,Jarvis Krugerrand,Executive,Chief Risk Officer,EMP0491,active,2025-04-07,,jkrugerrand,active,jarvis.krugerrand,,ComplianceAuditReadOnly,True
 EMP0498,Nell Fiduciary,Executive,Chief Marketing Officer,EMP0491,active,2019-03-16,,nfiduciary,active,,,,True
