@@ -86,3 +86,17 @@ code before and after the change, which shows the conversion moves no GCP
 events. The committed `gcp_activity.parquet` stays as is. All other files
 are still compared byte-for-byte (AWS activity as a data frame equal to
 the baseline).
+
+## Addendum (2026-12-05): measured results
+
+The change in this spec is implemented (`BUILD_LOG.md`, 2026-12-02). The
+status "draft for implementation" and the heading "Expected effect
+(prediction, not yet measured)" are superseded; the text above is left as
+written. ciem-engine measured the change on 2026-12-04:
+
+- AWS legit-cohort false-positive rate: 2 of 5 evaluated (EMP0435,
+  EMP0495; EMP0430 has no record)
+- Shadowed-type precision: 18 of 20; recall: 18 of 18
+
+The false-positive and precision figures match the predictions. GCP and
+route B remain as described under "Not in this change (v2)".

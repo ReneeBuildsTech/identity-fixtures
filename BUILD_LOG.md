@@ -1,5 +1,25 @@
 # Build Log -- identity-fixtures
 
+## Doc Refresh: Measured Results, Status and Name Scrub (2026-12-05)
+
+Documentation and metadata only: no generator, data-row or test change.
+
+- `README.md`, `docs/SCHEMA.md` and a new spec addendum record the AWS
+  results ciem-engine measured on 2026-12-04: legit-cohort false positives
+  2 of 5 evaluated (EMP0435, EMP0495), shadowed-type precision 18 of 20,
+  recall 18 of 18. Text calling these predictions is superseded; the
+  2026-12-02 entry below stays as written.
+- The "v0.1 skeleton" status and the "proposed" schema title are superseded.
+- README wording pass; the planted-case list now includes orphaned service
+  accounts.
+- `identity_bridge.json`: one sentence added to `_description` on what
+  "real" means. Rationales unchanged. Re-checked against the data: 6 clean
+  holders of `platform-admins`, 8 `orphaned_service_account` rows, none
+  with a binding.
+- The owner's given name is removed from `README.md`, `CLAUDE.md`,
+  `pyproject.toml` and three lines of dated entries below.
+- Tests: 54 passed with the `multicloud-identity-governance` sibling present.
+
 ## Legit AWS Admins Get a Narrow Grant (2026-12-02)
 
 Implements `docs/SPEC-legit-admin-measurability.md` (shape "replace"):

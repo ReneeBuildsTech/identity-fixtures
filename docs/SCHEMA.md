@@ -1,8 +1,7 @@
-# Schema (proposed, v0.1 -- expect this to change)
+# Schema
 
-This documents what's actually shipped in v1. None of it is final; it's
-written down so the next iteration has something concrete to react to
-rather than starting from a blank page.
+This documents the files shipped in the package (version 0.1.0), column
+by column. Changes are recorded in `BUILD_LOG.md`.
 
 ## `roster.csv` (500 rows, one per employee)
 
@@ -121,10 +120,10 @@ every GCP file are unchanged; no converted employee appears in
 
 Purpose: a converted employee holds an admin-level grant plus one narrow
 grant, which gives a shadowed-permission detector something to judge on
-a sanctioned admin. Predictions, not measurements: a false-positive rate
-of 2 of 5 for the converted AWS legit cohort and shadowed-type precision
-of 18 of 20 are expected. These stay predictions until `ciem-engine`
-measures them against the new data.
+a sanctioned admin. Measured by `ciem-engine` on 2026-12-04: AWS
+legit-cohort false positives 2 of 5 evaluated (EMP0435 and EMP0495),
+shadowed-type precision 18 of 20, recall 18 of 18. The 2 of 5 and 18 of
+20 figures match the earlier predictions, which are superseded.
 
 **Reproducibility note.** Every file except `gcp_activity.parquet`
 regenerates identically for the same seed. The statement that
